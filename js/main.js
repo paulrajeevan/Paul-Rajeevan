@@ -10,6 +10,20 @@
   // Data Store: Project Details
   // ----------------------------------------------------------------------------
   const PROJECTS_DATA = {
+    'uom-timetable': {
+      title: 'UoM ITFac — Personal Academic Timetable PWA',
+      category: 'Cloudflare Workers & D1 Full-Stack PWA',
+      description: 'A mobile-first, installable Progressive Web App built on Cloudflare Workers and D1 SQLite for University of Moratuwa Faculty of IT students to manage official timetables, LMS group/lab allocations, strike/online classes, special workshops, and lock-screen class reminders.',
+      highlights: [
+        'Automated PDF/Excel timetable and LMS group/lab allocation parsing (pdfjs-dist + xlsx) with automatic student index detection and group-filtered views.',
+        'Smart Paste announcement parser, Special Workshops manager, and 1-click University Strike / Online Video Conference Hub (Zoom/Teams/LMS fallback).',
+        'Native RFC 8291 Web Push notifications (aes128gcm + VAPID) dispatched every 5 minutes via Cloudflare Cron Triggers to subscribed phones and desktops.',
+        'Private PBKDF2-SHA256 + D1 HttpOnly session login, offline-capable PWA Service Worker, and mobile-responsive Agenda + Grid navigation.'
+      ],
+      tags: ['Cloudflare Workers', 'Cloudflare D1', 'React 19', 'TypeScript', 'Tailwind CSS', 'PWA / Web Push'],
+      link: 'https://github.com/paulrajeevan/uom-timetable',
+      liveUrl: 'https://uom-timetable.paulrajeevannimal.workers.dev'
+    },
     'fit26-groups': {
       title: 'UoM FIT B26 — Microcontroller Project Group Finder',
       category: 'Cloudflare Workers & D1 Full-Stack Web App',
