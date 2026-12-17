@@ -10,6 +10,20 @@
   // Data Store: Project Details
   // ----------------------------------------------------------------------------
   const PROJECTS_DATA = {
+    'fit26-groups': {
+      title: 'UoM FIT B26 — Microcontroller Project Group Finder',
+      category: 'Cloudflare Workers & D1 Full-Stack Web App',
+      description: 'A zero-cost, mobile-responsive group and member matchmaking platform built for University of Moratuwa Faculty of IT (Batch 26) Microcontroller-based projects (IS1901/IN1901). Enforces official 5-member, 3-district, and stream/gender composition rules live on the edge.',
+      highlights: [
+        'Mandatory Student Profiles with strict index number validation (26XXXX[A-Z]), 4-digit PIN authentication, and a My Profile request dashboard with active-request button locking.',
+        'Real-time rule engine checking Combo A/B/C stream-gender quotas, minimum distinct Sri Lankan districts, and automated 2-group Smart Merge suggestions.',
+        'Direct WhatsApp DM matching links, mobile-first layout, and persistent Light / Dark theme switching.',
+        'Role-based Batch Rep and Super Admin management panels on Cloudflare D1 SQLite with audit logs, CSV exports, and rep verification.'
+      ],
+      tags: ['Cloudflare Workers', 'Cloudflare D1', 'JavaScript', 'HTML5 / CSS3', 'REST API', 'HMAC Auth'],
+      link: 'https://github.com/paulrajeevan/uom-fit-b26-groups',
+      liveUrl: 'https://fit26-groups.paulrajeevannimal.workers.dev'
+    },
     'learnymo': {
       title: 'LearnyMo — Topic-First Learning & Tutoring Platform',
       category: 'Full-Stack MERN Marketplace',
@@ -351,6 +365,7 @@
   const projectModalHighlights = document.getElementById('project-modal-highlights');
   const projectModalTags = document.getElementById('project-modal-tags');
   const projectModalLink = document.getElementById('project-modal-link');
+  const projectModalLive = document.getElementById('project-modal-live');
 
   document.querySelectorAll('.view-project-details').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -381,6 +396,14 @@
 
       // Render Link
       projectModalLink.href = data.link;
+      if (projectModalLive) {
+        if (data.liveUrl) {
+          projectModalLive.href = data.liveUrl;
+          projectModalLive.style.display = 'inline-flex';
+        } else {
+          projectModalLive.style.display = 'none';
+        }
+      }
 
       openModal(projectModal);
     });

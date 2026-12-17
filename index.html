@@ -556,7 +556,7 @@
 
         <!-- Project Filter Buttons -->
         <div class="category-tabs" id="project-filters" role="tablist" aria-label="Project Category Filters">
-          <button class="tab-btn active" data-filter="all" role="tab" aria-selected="true">All Projects (8)</button>
+          <button class="tab-btn active" data-filter="all" role="tab" aria-selected="true">All Projects (9)</button>
           <button class="tab-btn" data-filter="web" role="tab" aria-selected="false">Web &amp; Full-Stack</button>
           <button class="tab-btn" data-filter="mobile" role="tab" aria-selected="false">Mobile &amp; Android</button>
           <button class="tab-btn" data-filter="ai" role="tab" aria-selected="false">AI &amp; Vision</button>
@@ -565,6 +565,42 @@
 
         <!-- Projects Grid -->
         <div class="projects-grid" id="projects-grid">
+          <!-- Project 0: UoM FIT B26 Group Finder -->
+          <article class="project-card" data-category="web">
+            <div class="project-card-banner banner-gold">
+              <span class="project-category-badge">Cloudflare Workers &amp; D1</span>
+              <div class="project-banner-icon"><i class="fa-solid fa-microchip"></i></div>
+            </div>
+            <div class="project-card-body">
+              <div class="project-meta-row">
+                <span class="project-status live"><i class="fa-solid fa-circle"></i> Live Platform</span>
+                <span class="project-stars"><i class="fa-solid fa-microchip"></i> UoM FIT B26</span>
+              </div>
+              <h3 class="project-title">UoM FIT B26 Group Finder</h3>
+              <p class="project-description">
+                Zero-cost group &amp; member matchmaking web platform for University of Moratuwa FIT Batch 26 Microcontroller projects (IS1901/IN1901). Enforces 5-member, 3-district, and stream/gender rules with student profiles, smart group merges, and Rep/Admin panels.
+              </p>
+              <div class="project-tags">
+                <span class="tag">Cloudflare Workers</span>
+                <span class="tag">Cloudflare D1</span>
+                <span class="tag">JavaScript</span>
+                <span class="tag">HTML5 / CSS3</span>
+                <span class="tag">REST API</span>
+              </div>
+              <div class="project-actions">
+                <button class="btn btn-sm btn-glass view-project-details" data-project-id="fit26-groups">
+                  <i class="fa-solid fa-circle-info"></i> Details
+                </button>
+                <a href="https://fit26-groups.paulrajeevannimal.workers.dev" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glass">
+                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live
+                </a>
+                <a href="https://github.com/paulrajeevan/uom-fit-b26-groups" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                  <i class="fa-brands fa-github"></i> Repo
+                </a>
+              </div>
+            </div>
+          </article>
+
           <!-- Project 1: LearnyMo (Full-Stack MERN Platform) -->
           <article class="project-card" data-category="web">
             <div class="project-card-banner banner-teal">
@@ -1027,6 +1063,10 @@
           <a id="project-modal-link" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
             <i class="fa-brands fa-github"></i>
             <span>View on GitHub</span>
+          </a>
+          <a id="project-modal-live" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-glass" style="display:none;">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+            <span>Live Demo</span>
           </a>
           <button class="btn btn-glass" data-close-modal>Close</button>
         </div>
