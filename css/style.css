@@ -1006,14 +1006,21 @@ html.js-motion-ready .section-header.is-revealed .section-scribble-path {
 
 @media (min-width: 900px) {
   .hero-visual {
+    flex: 0 0 auto;
     justify-content: flex-end;
   }
 }
 
 .avatar-card-wrapper {
   position: relative;
-  width: clamp(260px, 32vw, 420px);
+  width: clamp(220px, 60vw, 290px);
   aspect-ratio: 1 / 1;
+}
+
+@media (min-width: 900px) {
+  .avatar-card-wrapper {
+    width: clamp(310px, 34vw, 430px);
+  }
 }
 
 .avatar-halo {
@@ -3482,9 +3489,24 @@ html.js-motion-ready [data-reveal].is-revealed {
 
 html.stage-mode,
 html.stage-mode body {
+  --stage-header-h: 76px;
   height: 100dvh;
   height: calc(var(--stage-vh, 1vh) * 100);
   overflow: hidden;
+}
+
+@media (min-width: 960px) and (max-height: 820px) {
+  html.stage-mode,
+  html.stage-mode body {
+    --stage-header-h: 62px;
+  }
+}
+
+@media (min-width: 960px) and (max-height: 700px) {
+  html.stage-mode,
+  html.stage-mode body {
+    --stage-header-h: 56px;
+  }
 }
 
 html.stage-mode .site-header {
@@ -3492,6 +3514,7 @@ html.stage-mode .site-header {
   top: 0;
   left: 0;
   right: 0;
+  height: var(--stage-header-h);
 }
 
 html.stage-mode .stage-viewport {
@@ -3509,17 +3532,17 @@ html.stage-mode .stage-bg {
   top: 0;
   left: 0;
   width: 100%;
-  height: calc(var(--stage-vh, 1vh) * 100 * var(--stage-count, 7));
+  height: calc(var(--stage-vh, 1vh) * 100 * var(--stage-count, 6));
   z-index: -3;
   pointer-events: none;
-  transform: translate3d(0, calc(var(--stage-index, 0) * -100% / var(--stage-count, 7)), 0);
+  transform: translate3d(0, calc(var(--stage-index, 0) * -100% / var(--stage-count, 6)), 0);
   transition: transform 0.78s var(--ease-out-expo);
   will-change: transform;
 }
 
 .stage-bg-band {
   width: 100%;
-  height: calc(100% / var(--stage-count, 7));
+  height: calc(100% / var(--stage-count, 6));
   position: relative;
 }
 
@@ -3541,9 +3564,6 @@ html.stage-mode .stage-bg {
 [data-theme="light"] .stage-bg-band-5 {
   background: linear-gradient(180deg, #f6f8fa 0%, #eef5f3 100%);
 }
-[data-theme="light"] .stage-bg-band-6 {
-  background: linear-gradient(180deg, #eef5f3 0%, #f8fafc 100%);
-}
 
 [data-theme="dark"] .stage-bg-band-0 {
   background: linear-gradient(180deg, #070d0b 0%, #0b1613 100%);
@@ -3563,19 +3583,16 @@ html.stage-mode .stage-bg {
 [data-theme="dark"] .stage-bg-band-5 {
   background: linear-gradient(180deg, #08120f 0%, #0d1a17 100%);
 }
-[data-theme="dark"] .stage-bg-band-6 {
-  background: linear-gradient(180deg, #0d1a17 0%, #070f0d 100%);
-}
 
 /* Fixed Full-Viewport Stage Blocks */
 html.stage-mode .block {
   position: fixed;
-  top: 76px;
+  top: var(--stage-header-h, 76px);
   left: 0;
   right: 0;
   bottom: 0;
   width: 100%;
-  height: calc(var(--stage-vh, 1vh) * 100 - 76px);
+  height: calc(var(--stage-vh, 1vh) * 100 - var(--stage-header-h, 76px));
   padding: 0;
   margin: 0;
   opacity: 0;
@@ -3627,55 +3644,43 @@ html.stage-mode .block[data-stage-index="0"] .marquee-band {
 
 @media (min-width: 960px) {
   html.stage-mode .block[data-stage-index="0"] .block-scroll-inner {
-    padding: 0.75rem 0 0.65rem;
+    padding: 1.5rem 0 1.25rem;
+  }
+
+  html.stage-mode #home .hero-container {
+    gap: clamp(2.5rem, 5vw, 4.5rem);
   }
 
   html.stage-mode .block[data-stage-index="0"] .hero-badge {
-    margin-bottom: 0.7rem;
+    margin-bottom: 1rem;
   }
 
   html.stage-mode .block[data-stage-index="0"] .hero-title {
-    font-size: clamp(2.45rem, 4.2vw, 3.75rem);
-    margin-bottom: 0.45rem;
+    font-size: clamp(2.85rem, 5.8vh, 4.55rem);
+    margin-bottom: 0.65rem;
   }
 
   html.stage-mode .block[data-stage-index="0"] .hero-subtitle {
-    margin-bottom: 0.75rem;
+    font-size: clamp(1.2rem, 2.5vh, 1.75rem);
+    margin-bottom: 1.15rem;
   }
 
   html.stage-mode .block[data-stage-index="0"] .hero-description {
-    font-size: 1rem;
-    line-height: 1.55;
-    margin-bottom: 1.1rem;
+    font-size: 1.12rem;
+    line-height: 1.65;
+    margin-bottom: 1.75rem;
   }
 
   html.stage-mode .block[data-stage-index="0"] .hero-cta-group {
-    margin-bottom: 1.1rem;
+    margin-bottom: 1.75rem;
   }
 
   html.stage-mode .block[data-stage-index="0"] .avatar-card-wrapper {
-    width: clamp(230px, 24vw, 320px);
-  }
-
-  html.stage-mode .block[data-stage-index="0"] .hero-metrics-container {
-    margin-top: 1.1rem;
-  }
-
-  html.stage-mode .block[data-stage-index="0"] .metrics-grid {
-    padding: 0.95rem 1.65rem;
-  }
-
-  html.stage-mode .block[data-stage-index="0"] .metric-num {
-    font-size: clamp(1.6rem, 2.3vw, 2.05rem);
-  }
-
-  html.stage-mode .block[data-stage-index="0"] .marquee-band {
-    margin-top: 0.9rem;
-    padding: 0.6rem 0;
+    width: clamp(320px, 48vh, 420px);
   }
 
   html.stage-mode .stage-scroll-cue-wrap {
-    margin-top: 0.65rem;
+    margin-top: 2rem;
   }
 
   /* Calibrate Stages 1–6 so every stage fits 1440x900 desktop cleanly */
@@ -3827,49 +3832,92 @@ html.stage-mode .block[data-stage-index="0"] .marquee-band {
     margin-top: 0.35rem;
   }
 
-  html.stage-mode #collaborate .block-scroll-inner {
-    padding: 1.25rem 0 0;
+  html.stage-mode #contact .block-scroll-inner {
+    min-height: 100%;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
   }
 
-  html.stage-mode #collaborate .cta-section {
-    padding: 0 0 1.75rem;
-  }
-
-  html.stage-mode #collaborate .cta-banner-card {
-    padding: 2.4rem 3rem;
-  }
-
-  html.stage-mode #collaborate .cta-heading {
-    font-size: clamp(2rem, 3.4vw, 2.85rem);
-    margin-bottom: 0.75rem;
-  }
-
-  html.stage-mode #collaborate .cta-paragraph {
-    font-size: 1rem;
-    margin-bottom: 1.5rem;
-  }
-
-  html.stage-mode #collaborate .site-footer {
-    margin-top: 0;
-    padding-top: 2rem;
+  html.stage-mode #contact .contact-inner-container {
+    margin-top: auto;
+    margin-bottom: auto;
+    padding-top: 1.5rem;
     padding-bottom: 1.5rem;
   }
 
-  html.stage-mode #collaborate .footer-top-grid {
-    margin-bottom: 1.75rem;
+  html.stage-mode #contact .site-footer-compact {
+    margin-top: 0;
+    width: 100%;
+  }
+
+  html.stage-mode #contact .footer-compact-inner {
+    padding-right: 5.25rem;
   }
 }
 
-html.stage-mode #collaborate .block-scroll-inner {
-  padding-bottom: 0;
+/* Compact Single-Row Footer */
+.site-footer-compact {
+  margin-top: 2.25rem;
+  padding: 1.25rem 0;
+  background-color: var(--bg-surface);
+  border-top: 1px solid var(--border-subtle);
 }
 
-html.stage-mode #collaborate .site-footer {
-  margin-top: 0;
+.footer-compact-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.85rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  .footer-compact-inner {
+    flex-direction: row;
+    justify-content: space-between;
+    text-align: left;
+  }
+}
+
+.footer-compact-brand .brand-icon-wrap {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+}
+
+.footer-compact-brand .brand-text {
+  font-size: 1.1rem;
+}
+
+.site-footer-compact .copyright {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+html.stage-mode #contact .block-scroll-inner {
+  min-height: 100%;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
 }
 
 html.stage-mode #contact .contact-inner-container {
+  margin-top: auto;
+  margin-bottom: auto;
+  padding-top: 1.5rem;
   padding-bottom: 1.5rem;
+}
+
+html.stage-mode #contact .site-footer-compact {
+  margin-top: 0;
+  width: 100%;
 }
 
 /* Keep content clear of floating right-edge rail on desktop */
@@ -3885,9 +3933,318 @@ html.stage-mode #contact .contact-inner-container {
     padding-bottom: 4.75rem;
   }
 
-  html.stage-mode #collaborate .site-footer {
-    padding-bottom: 5.5rem;
+  html.stage-mode #contact .block-scroll-inner {
+    padding-bottom: 0;
   }
+
+  html.stage-mode #contact .site-footer-compact {
+    padding-bottom: 5.25rem;
+  }
+}
+@media (min-width: 960px) and (max-height: 840px) {
+  html.stage-mode .block .block-scroll-inner {
+    padding: 0.65rem 0 0.6rem;
+  }
+
+  html.stage-mode .block .section-header {
+    margin-bottom: 0.9rem;
+  }
+
+  html.stage-mode .block .section-tag {
+    margin-bottom: 0.35rem;
+  }
+
+  html.stage-mode .block .section-title {
+    font-size: clamp(1.75rem, 3.6vh, 2.55rem);
+  }
+
+  html.stage-mode .block .section-decor {
+    margin: 0.35rem auto 0.55rem;
+    height: 11px;
+  }
+
+  html.stage-mode .block .section-lead {
+    font-size: 0.94rem;
+    line-height: 1.48;
+  }
+
+  /* Stage 0: #home */
+  html.stage-mode #home .hero-container {
+    gap: clamp(2.25rem, 4.5vw, 4rem);
+  }
+
+  html.stage-mode #home .hero-badge {
+    margin-bottom: 0.7rem;
+    padding: 0.36rem 0.9rem;
+    font-size: 0.74rem;
+  }
+
+  html.stage-mode #home .hero-greeting {
+    font-size: clamp(1.15rem, 2.3vh, 1.55rem);
+  }
+
+  html.stage-mode #home .hero-title {
+    font-size: clamp(2.6rem, 5.8vh, 4.1rem);
+    margin-bottom: 0.4rem;
+  }
+
+  html.stage-mode #home .hero-subtitle {
+    font-size: clamp(1.08rem, 2.3vh, 1.5rem);
+    margin-bottom: 0.75rem;
+  }
+
+  html.stage-mode #home .hero-description {
+    font-size: 1.02rem;
+    line-height: 1.58;
+    margin-bottom: 1.25rem;
+  }
+
+  html.stage-mode #home .hero-cta-group {
+    margin-bottom: 1.25rem;
+  }
+
+  html.stage-mode #home .hero-cta-group .btn-lg {
+    padding: 0.85rem 1.7rem;
+    font-size: 0.98rem;
+  }
+
+  html.stage-mode #home .social-circle {
+    width: 42px;
+    height: 42px;
+    font-size: 1.05rem;
+  }
+
+  html.stage-mode #home .avatar-card-wrapper {
+    width: clamp(280px, 48vh, 380px);
+  }
+
+  html.stage-mode #home .stage-scroll-cue-wrap {
+    margin-top: 1.25rem;
+  }
+
+  html.stage-mode #home .stage-scroll-cue {
+    padding: 0.36rem 0.95rem;
+    font-size: 0.7rem;
+  }
+
+  /* Stage 1: #about */
+  html.stage-mode #about .pillars-grid {
+    gap: 1.25rem;
+  }
+
+  html.stage-mode #about .pillar-card {
+    min-height: clamp(235px, 34vh, 285px);
+    padding: 1.4rem 1.5rem;
+  }
+
+  html.stage-mode #about .pillar-icon-wrap {
+    width: 50px;
+    height: 50px;
+    font-size: 1.35rem;
+    margin-bottom: 1.1rem;
+  }
+
+  html.stage-mode #about .pillar-title {
+    font-size: 1.55rem;
+    margin-bottom: 0.6rem;
+  }
+
+  html.stage-mode #about .pillar-text {
+    font-size: 0.9rem;
+    margin-bottom: 1.1rem;
+    line-height: 1.5;
+  }
+
+  /* Stage 2: #methodology */
+  html.stage-mode #methodology .methodology-card {
+    padding: 1.25rem 2rem;
+    margin-bottom: 0.95rem;
+    gap: 1.5rem;
+  }
+
+  html.stage-mode #methodology .methodology-title {
+    font-size: clamp(1.4rem, 2.8vh, 1.85rem);
+    margin-bottom: 0.45rem;
+  }
+
+  html.stage-mode #methodology .methodology-text {
+    font-size: 0.9rem;
+    line-height: 1.48;
+    margin-bottom: 0.85rem;
+  }
+
+  html.stage-mode #methodology .chip-frame {
+    width: 112px;
+    height: 112px;
+  }
+
+  html.stage-mode #methodology .chip-icon {
+    font-size: 2.75rem;
+  }
+
+  html.stage-mode #methodology .dual-grid {
+    gap: 1.25rem;
+  }
+
+  html.stage-mode #methodology .glass-card {
+    padding: 1.15rem 1.5rem;
+  }
+
+  html.stage-mode #methodology .card-header-row {
+    margin-bottom: 0.75rem;
+  }
+
+  html.stage-mode #methodology .check-list,
+  html.stage-mode #methodology .arrow-list {
+    gap: 0.5rem;
+  }
+
+  html.stage-mode #methodology .check-list li,
+  html.stage-mode #methodology .arrow-list li {
+    font-size: 0.86rem;
+  }
+
+  /* Stage 3: #stack */
+  html.stage-mode #stack .section-header {
+    margin-bottom: 0.7rem;
+  }
+
+  html.stage-mode #stack .stack-orbit-layout {
+    margin-bottom: 0.85rem;
+    gap: 1.5rem;
+  }
+
+  html.stage-mode #stack .stack-orbit-stage {
+    height: 315px;
+    transform: scale(0.86);
+    transform-origin: center center;
+  }
+
+  html.stage-mode #stack .stack-spotlight-panel {
+    padding: 1.15rem 1.35rem;
+    gap: 0.85rem;
+  }
+
+  html.stage-mode #stack .spotlight-panel-header {
+    padding-bottom: 0.7rem;
+  }
+
+  html.stage-mode #stack .tech-pill {
+    padding: 0.62rem 0.8rem;
+  }
+
+  html.stage-mode #stack .stack-filter-status {
+    padding-top: 0.65rem;
+  }
+
+  html.stage-mode #stack .stack-inquiry-box {
+    padding: 0.8rem 1.35rem;
+  }
+
+  /* Stage 4: #projects Deck */
+  html.stage-mode #projects .section-header {
+    margin-bottom: 0.5rem;
+  }
+
+  html.stage-mode #projects .projects-toolbar {
+    margin-bottom: 0.55rem;
+  }
+
+  html.stage-mode #projects .tab-btn {
+    padding: 0.45rem 1rem;
+    font-size: 0.78rem;
+  }
+
+  html.stage-mode #projects .projects-stage[data-view="deck"] {
+    --deck-card-height: 325px;
+    --deck-offset-y: 8px;
+  }
+
+  html.stage-mode #projects .projects-stage[data-view="deck"] .projects-grid {
+    max-width: 720px;
+    margin: 0.1rem auto 1.45rem;
+  }
+
+  html.stage-mode #projects .projects-stage[data-view="deck"] .project-card-banner {
+    height: 66px;
+  }
+
+  html.stage-mode #projects .projects-stage[data-view="deck"] .project-card-body {
+    padding: 0.78rem 1.25rem;
+  }
+
+  html.stage-mode #projects .projects-stage[data-view="deck"] .project-description {
+    font-size: 0.85rem;
+    line-height: 1.42;
+    margin-bottom: 0.55rem;
+  }
+
+  html.stage-mode #projects .projects-stage[data-view="deck"] .project-tags {
+    margin-bottom: 0.6rem;
+  }
+
+  html.stage-mode #projects .deck-nav-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  html.stage-mode #projects .deck-hint {
+    margin-top: 0.25rem;
+    font-size: 0.72rem;
+  }
+
+  /* Stage 5: #contact + compact footer */
+  html.stage-mode #contact .block-scroll-inner {
+    padding: 0;
+  }
+
+  html.stage-mode #contact .contact-inner-container {
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+  }
+
+  html.stage-mode #contact .contact-card {
+    padding: 1.4rem 1.5rem;
+    gap: 0.8rem;
+  }
+
+  html.stage-mode #contact .card-icon-bubble {
+    width: 44px;
+    height: 44px;
+    font-size: 1.15rem;
+  }
+
+  html.stage-mode #contact .card-heading {
+    font-size: 1.2rem;
+    margin-bottom: 0.35rem;
+  }
+
+  html.stage-mode #contact .card-subtext {
+    font-size: 0.86rem;
+    margin-bottom: 0.85rem;
+  }
+
+  html.stage-mode #contact .social-tag {
+    padding: 0.5rem 0.85rem;
+    font-size: 0.82rem;
+  }
+
+  html.stage-mode #contact .site-footer-compact {
+    margin-top: 0;
+    padding: 0.95rem 0;
+  }
+}
+
+/* Auto-Fit Safety Net for Shorter Desktop Browser Windows */
+html.stage-mode .block .block-scroll.is-fitted {
+  overflow-y: hidden;
+  justify-content: center;
+}
+
+html.stage-mode .block .block-scroll.is-fitted .block-scroll-inner {
+  transform: scale(var(--stage-fit-scale, 1));
+  transform-origin: center center;
+  margin: 0;
 }
 
 /* Choreographed Non-Overlapping Cross-Fade + Translate */

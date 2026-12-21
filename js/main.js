@@ -675,6 +675,9 @@
     showAllClustersBtn.addEventListener('click', () => {
       showAllClusters = !showAllClusters;
       updateSpotlightUI();
+      if (stageController && stageController.refitActiveStage) {
+        window.requestAnimationFrame(() => stageController.refitActiveStage());
+      }
     });
   }
 
@@ -700,7 +703,9 @@
 
     let maxHeight =
       document.documentElement.classList.contains('stage-mode') && window.innerWidth >= 960
-        ? 360
+        ? window.innerHeight <= 840
+          ? 315
+          : 360
         : 495;
     projectsStage.style.setProperty('--deck-card-height', `${maxHeight}px`);
     matchingCards.forEach(card => {
@@ -913,6 +918,9 @@
     viewToggleBtn.addEventListener('click', () => {
       viewMode = viewMode === 'deck' ? 'index' : 'deck';
       renderProjects();
+      if (stageController && stageController.refitActiveStage) {
+        window.requestAnimationFrame(() => stageController.refitActiveStage());
+      }
     });
   }
 
@@ -1012,7 +1020,16 @@
     const handlePointerEnd = e => {
       if (!pointerActive || e.pointerId !== pointerId) return;
       if (!isHorizontalDrag || !draggedCard) {
+        const isCleanTap =
+          e.type === 'pointerup' &&
+          draggedCard &&
+          (!e.target.closest || !e.target.closest('a, button')) &&
+          Math.abs(e.clientX - startX) < 10 &&
+          Math.abs(e.clientY - startY) < 10;
         resetDrag();
+        if (isCleanTap) {
+          stepDeck(1);
+        }
         return;
       }
 
@@ -1254,7 +1271,7 @@
     if (document.documentElement.classList.contains('stage-mode')) return;
     if (!('IntersectionObserver' in window)) return;
     const targets = document.querySelectorAll(
-      '.hero-section, #capabilities-marquee, .methodology-card, #stack, #contact'
+      '.hero-section, .methodology-card, #stack, #contact'
     );
     if (targets.length === 0) return;
 
@@ -1517,7 +1534,12 @@
         activateStageReveals(incomingBlock);
         syncStageChrome();
         if (incomingBlock.id === 'projects' && viewMode === 'deck') {
-          requestAnimationFrame(() => syncDeckHeight(getMatchingCards()));
+          requestAnimationFrame(() => {
+            syncDeckHeight(getMatchingCards());
+            fitStageToViewport(incomingBlock);
+          });
+        } else {
+          requestAnimationFrame(() => fitStageToViewport(incomingBlock));
         }
         return;
       }
@@ -1541,12 +1563,13 @@
       incomingBlock.classList.remove('is-entering-from-below', 'is-entering-from-above');
       incomingBlock.classList.add('is-active');
 
-      // Reveal stage contents and recalibrate deck if entering Projects
+      // Reveal stage contents, recalibrate deck & fit cleanly to viewport
       window.requestAnimationFrame(() => {
         activateStageReveals(incomingBlock);
         if (incomingBlock.id === 'projects' && viewMode === 'deck') {
           syncDeckHeight(getMatchingCards());
         }
+        fitStageToViewport(incomingBlock);
       });
 
       syncStageChrome();
@@ -1555,6 +1578,40 @@
         outgoingBlock.classList.remove('is-exiting-up', 'is-exiting-down');
         isStageTransitioning = false;
       }, stageTransitionLockMs);
+    }
+
+    function fitStageToViewport(block) {
+      if (!block) return;
+      const scrollEl = block.querySelector('.block-scroll');
+      const innerEl = block.querySelector('.block-scroll-inner');
+      if (!scrollEl || !innerEl) return;
+
+      scrollEl.classList.remove('is-fitted');
+      innerEl.style.removeProperty('--stage-fit-scale');
+
+      // Keep native inner scroll on mobile/tablet and expanded browse views
+      if (window.innerWidth < 960) return;
+      if (block.id === 'projects' && viewMode === 'index') return;
+      if (block.id === 'stack' && showAllClusters) return;
+
+      const availH = scrollEl.clientHeight;
+      const contentH = innerEl.scrollHeight;
+      if (availH > 0 && contentH > availH + 1) {
+        const scale = Math.max(0.72, (availH - 6) / contentH);
+        innerEl.style.setProperty('--stage-fit-scale', scale.toFixed(4));
+        scrollEl.classList.add('is-fitted');
+        scrollEl.scrollTop = 0;
+      }
+    }
+
+    function fitAllStages() {
+      stageBlocks.forEach(fitStageToViewport);
+    }
+
+    function refitActiveStage() {
+      if (!active) return;
+      fitStageToViewport(stageBlocks[activeStageIndex]);
+      syncStageChrome();
     }
 
     function isOverlayOpen() {
@@ -1570,17 +1627,23 @@
     document.documentElement.style.setProperty('--stage-count', String(totalStages));
     document.documentElement.style.setProperty('--stage-index', '0');
 
-    // Sync initial hash if present
+    // Sync initial hash if present & fit all bands cleanly
     const initialHashIdx = stageIdMap.get(window.location.hash);
     goToStage(typeof initialHashIdx === 'number' ? initialHashIdx : 0, {
       force: true,
       immediate: true
+    });
+    window.requestAnimationFrame(() => {
+      if (viewMode === 'deck') syncDeckHeight(getMatchingCards());
+      fitAllStages();
     });
 
     // Resize listeners (prevents stale viewport height seams)
     const onResize = () => {
       if (!active) return;
       syncViewportHeight();
+      if (viewMode === 'deck') syncDeckHeight(getMatchingCards());
+      fitAllStages();
       syncStageChrome();
     };
     window.addEventListener('resize', onResize, { passive: true });
@@ -1615,8 +1678,10 @@
       const scrollEl = getActiveScrollEl();
       if (!scrollEl) return;
 
-      const atTop = scrollEl.scrollTop <= 2;
-      const atBottom = scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 2;
+      const isFitted = scrollEl.classList.contains('is-fitted');
+      const atTop = isFitted || scrollEl.scrollTop <= 2;
+      const atBottom =
+        isFitted || scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 2;
       const scrollingDown = e.deltaY > 0;
 
       if ((scrollingDown && !atBottom) || (!scrollingDown && !atTop)) {
@@ -1655,8 +1720,10 @@
       touchActive = true;
       touchStartX = e.touches[0].clientX;
       touchStartY = e.touches[0].clientY;
-      touchAtTop = scrollEl.scrollTop <= 2;
-      touchAtBottom = scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 2;
+      const isFitted = scrollEl.classList.contains('is-fitted');
+      touchAtTop = isFitted || scrollEl.scrollTop <= 2;
+      touchAtBottom =
+        isFitted || scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 2;
     };
 
     const onTouchEnd = e => {
@@ -1682,9 +1749,12 @@
       if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
 
       const scrollEl = getActiveScrollEl();
-      const atTop = !scrollEl || scrollEl.scrollTop <= 2;
+      const isFitted = Boolean(scrollEl && scrollEl.classList.contains('is-fitted'));
+      const atTop = !scrollEl || isFitted || scrollEl.scrollTop <= 2;
       const atBottom =
-        !scrollEl || scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 2;
+        !scrollEl ||
+        isFitted ||
+        scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 2;
 
       if (e.key === 'PageDown' || (e.key === 'ArrowDown' && atBottom)) {
         e.preventDefault();
@@ -1744,6 +1814,10 @@
       stageViewport.removeEventListener('touchstart', onTouchStart);
       stageViewport.removeEventListener('touchend', onTouchEnd);
       stageBlocks.forEach(b => {
+        const scrollEl = b.querySelector('.block-scroll');
+        const innerEl = b.querySelector('.block-scroll-inner');
+        if (scrollEl) scrollEl.classList.remove('is-fitted');
+        if (innerEl) innerEl.style.removeProperty('--stage-fit-scale');
         b.classList.remove(
           'is-active',
           'is-offscreen',
@@ -1760,6 +1834,7 @@
     return {
       isActive: () => active,
       goToStage,
+      refitActiveStage,
       teardown
     };
   }
@@ -1789,7 +1864,5 @@
     }
     initScrollReveals();
     initOffscreenPauser();
-    initMarqueeControls();
-    initMetricCounters();
   });
 })();
