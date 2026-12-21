@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="css/style.css?v=3" />
+  <link rel="stylesheet" href="css/style.css?v=6" />
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -59,6 +59,18 @@
   </script>
 </head>
 <body>
+  <!-- Scroll progress bar -->
+  <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
+  <!-- Multi-viewport synchronized stage background layer (700dvh in stage mode) -->
+  <div class="stage-bg" id="stage-bg" aria-hidden="true">
+    <div class="stage-bg-band stage-bg-band-0"></div>
+    <div class="stage-bg-band stage-bg-band-1"></div>
+    <div class="stage-bg-band stage-bg-band-2"></div>
+    <div class="stage-bg-band stage-bg-band-3"></div>
+    <div class="stage-bg-band stage-bg-band-4"></div>
+    <div class="stage-bg-band stage-bg-band-5"></div>
+    <div class="stage-bg-band stage-bg-band-6"></div>
+  </div>
   <!-- Ambient background glow elements -->
   <div class="ambient-glow ambient-glow-1" aria-hidden="true"></div>
   <div class="ambient-glow ambient-glow-2" aria-hidden="true"></div>
@@ -146,13 +158,15 @@
     </div>
   </div>
 
-  <main id="main-content">
-    <!-- ==================== HERO SECTION ==================== -->
-    <section id="home" class="hero-section">
+  <main id="main-content" class="stage-viewport">
+    <!-- ==================== HERO SECTION (STAGE 0) ==================== -->
+    <section id="home" class="block hero-section is-active" data-stage-index="0" data-stage-label="Home" data-nav-href="#home">
+      <div class="block-scroll">
+        <div class="block-scroll-inner">
       <div class="container hero-container">
         <div class="hero-content">
           <!-- Availability Pill -->
-          <div class="badge-pill hero-badge">
+          <div class="badge-pill hero-badge hero-stagger" style="--hero-order: 0;">
             <span class="pulse-dot">
               <span class="ping"></span>
               <span class="dot"></span>
@@ -160,20 +174,20 @@
             <span>Full-Stack Developer &amp; Software Builder</span>
           </div>
 
-          <p class="hero-greeting">Hi There, I'm</p>
-          <h1 class="hero-title">
+          <p class="hero-greeting hero-stagger" style="--hero-order: 1;">Hi There, I'm</p>
+          <h1 class="hero-title hero-stagger" style="--hero-order: 2;">
             <span class="text-gradient">Paul Rajeevan</span>
           </h1>
 
-          <h2 class="hero-subtitle">
-            Full-Stack <span class="highlight-text">MERN Engineering</span> &amp; Vibe Coding
+          <h2 class="hero-subtitle hero-stagger" style="--hero-order: 3;">
+            Full-Stack <span class="highlight-text scribble-wrap">MERN Engineering<svg class="scribble-svg scribble-hero" viewBox="0 0 220 14" fill="none" preserveAspectRatio="none" aria-hidden="true"><path class="scribble-path" d="M3 10.5C52 3.2 152 2.2 217 8.8" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" /></svg></span> &amp; Vibe Coding
           </h2>
 
-          <p class="hero-description">
+          <p class="hero-description hero-stagger" style="--hero-order: 4;">
             Architecting scalable full-stack web applications with the <strong class="highlight-accent">MERN Stack</strong> (MongoDB, Express.js, React, Node.js), mobile apps, and intelligent developer tools — blending solid software engineering with <strong class="highlight-accent">Antigravity IDE</strong> velocity.
           </p>
 
-          <div class="hero-cta-group">
+          <div class="hero-cta-group hero-stagger" style="--hero-order: 5;">
             <a href="#projects" class="btn btn-primary btn-lg">
               <span>View Projects</span>
               <i class="fa-solid fa-arrow-right"></i>
@@ -186,7 +200,7 @@
           </div>
 
           <!-- Social Quick Links -->
-          <div class="hero-socials-wrapper">
+          <div class="hero-socials-wrapper hero-stagger" style="--hero-order: 6;">
             <span class="socials-label">Connect:</span>
             <div class="social-icon-row">
               <a href="mailto:contact@paulrajeevan.com" class="social-circle" aria-label="Email Paul Rajeevan" title="contact@paulrajeevan.com">
@@ -206,7 +220,7 @@
         </div>
 
         <!-- Hero Avatar Visual -->
-        <div class="hero-visual">
+        <div class="hero-visual hero-visual-enter">
           <div class="avatar-card-wrapper">
             <div class="avatar-halo"></div>
             <div class="avatar-ring-frame">
@@ -240,20 +254,20 @@
       </div>
 
       <!-- Quick Metrics Bar -->
-      <div class="container hero-metrics-container">
+      <div class="container hero-metrics-container hero-stagger" style="--hero-order: 7;">
         <div class="metrics-grid">
           <div class="metric-card">
-            <span class="metric-num">15+</span>
+            <span class="metric-num" data-count-to="15" data-count-suffix="+">15+</span>
             <span class="metric-label">Projects &amp; Repositories</span>
           </div>
           <div class="metric-divider" aria-hidden="true"></div>
           <div class="metric-card">
-            <span class="metric-num">18+</span>
+            <span class="metric-num" data-count-to="18" data-count-suffix="+">18+</span>
             <span class="metric-label">Technologies Mastered</span>
           </div>
           <div class="metric-divider" aria-hidden="true"></div>
           <div class="metric-card">
-            <span class="metric-num">100%</span>
+            <span class="metric-num" data-count-to="100" data-count-suffix="%">100%</span>
             <span class="metric-label">Static Zero-Latency</span>
           </div>
           <div class="metric-divider" aria-hidden="true"></div>
@@ -263,15 +277,74 @@
           </div>
         </div>
       </div>
+
+      <!-- Capabilities Marquee Ribbon -->
+      <div class="marquee-band" id="capabilities-marquee" role="region" aria-label="Core engineering capabilities">
+        <div class="container marquee-inner">
+          <div class="marquee-viewport">
+            <div class="marquee-track">
+              <ul class="marquee-group">
+                <li class="marquee-item"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Full-Stack MERN</span></li>
+                <li class="marquee-item"><i class="fa-solid fa-cloud" aria-hidden="true"></i><span>Cloudflare Workers &amp; D1</span></li>
+                <li class="marquee-item"><i class="fa-solid fa-fingerprint" aria-hidden="true"></i><span>WebAuthn Passkeys</span></li>
+                <li class="marquee-item"><i class="fa-brands fa-react" aria-hidden="true"></i><span>React 19 &amp; Next.js</span></li>
+                <li class="marquee-item"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i><span>Flutter &amp; Kotlin</span></li>
+                <li class="marquee-item"><i class="fa-solid fa-robot" aria-hidden="true"></i><span>Local AI &amp; Ollama</span></li>
+                <li class="marquee-item"><i class="fa-solid fa-bolt" aria-hidden="true"></i><span>Vibe Coding Velocity</span></li>
+                <li class="marquee-item"><i class="fa-solid fa-bell" aria-hidden="true"></i><span>PWA &amp; Web Push</span></li>
+                <li class="marquee-item"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span>Zero-Latency Static</span></li>
+                <li class="marquee-item"><i class="fa-solid fa-terminal" aria-hidden="true"></i><span>Linux &amp; Systems</span></li>
+              </ul>
+              <ul class="marquee-group" aria-hidden="true">
+                <li class="marquee-item"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>Full-Stack MERN</span></li>
+                <li class="marquee-item"><i class="fa-solid fa-cloud" aria-hidden="true"></i><span>Cloudflare Workers &amp; D1</span></li>
+                <li class="marquee-item"><i class="fa-solid fa-fingerprint" aria-hidden="true"></i><span>WebAuthn Passkeys</span></li>
+                <li class="marquee-item"><i class="fa-brands fa-react" aria-hidden="true"></i><span>React 19 &amp; Next.js</span></li>
+                <li class="marquee-item"><i class="fa-solid fa-mobile-screen-button" aria-hidden="true"></i><span>Flutter &amp; Kotlin</span></li>
+                <li class="marquee-item"><i class="fa-solid fa-robot" aria-hidden="true"></i><span>Local AI &amp; Ollama</span></li>
+                <li class="marquee-item"><i class="fa-solid fa-bolt" aria-hidden="true"></i><span>Vibe Coding Velocity</span></li>
+                <li class="marquee-item"><i class="fa-solid fa-bell" aria-hidden="true"></i><span>PWA &amp; Web Push</span></li>
+                <li class="marquee-item"><i class="fa-solid fa-gauge-high" aria-hidden="true"></i><span>Zero-Latency Static</span></li>
+                <li class="marquee-item"><i class="fa-solid fa-terminal" aria-hidden="true"></i><span>Linux &amp; Systems</span></li>
+              </ul>
+            </div>
+          </div>
+          <button type="button" id="marquee-toggle-btn" class="marquee-control-btn" aria-pressed="false" aria-label="Pause scrolling capabilities ticker">
+            <i class="fa-solid fa-pause" aria-hidden="true"></i>
+            <span>Pause</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="stage-scroll-cue-wrap">
+        <button type="button" class="stage-scroll-cue" data-stage-goto="1" aria-label="Scroll to About section">
+          <span>Scroll to explore</span>
+          <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+        </button>
+      </div>
+        </div>
+      </div>
     </section>
 
-    <!-- ==================== ABOUT & PILLARS SECTION ==================== -->
-    <section id="about" class="section about-section">
+    <!-- ==================== ABOUT & PILLARS SECTION (STAGE 1) ==================== -->
+    <section id="about" class="block section about-section" data-stage-index="1" data-stage-label="About" data-nav-href="#about">
+      <div class="block-scroll">
+        <div class="block-scroll-inner">
       <div class="container">
-        <div class="section-header text-center">
+        <div class="section-header text-center" data-reveal="up">
           <span class="section-tag">The Identity &amp; Philosophy</span>
           <h2 class="section-title">About Paul Rajeevan</h2>
-          <div class="section-decor"></div>
+          <div class="section-decor" aria-hidden="true">
+            <svg class="section-scribble-svg" viewBox="0 0 120 14" fill="none" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="scribble-grad-about" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#00876c" />
+                  <stop offset="100%" stop-color="#ffde59" />
+                </linearGradient>
+              </defs>
+              <path class="section-scribble-path" d="M4 10C34 3 86 2.5 116 8.8" stroke="url(#scribble-grad-about)" stroke-width="4" stroke-linecap="round" />
+            </svg>
+          </div>
           <p class="section-lead">
             I am a <strong class="text-accent">Full-Stack Software Developer</strong> specializing in the <strong class="text-accent">MERN Stack</strong> (MongoDB, Express.js, React, Node.js), Next.js, and cross-platform mobile systems. By pairing strong software engineering fundamentals with <strong class="text-accent">Vibe Coding</strong> and <strong class="text-accent">Antigravity IDE</strong>, I transform complex product ideas into scalable, responsive, and production-ready applications.
           </p>
@@ -279,7 +352,7 @@
 
         <!-- 3 Core Pillars -->
         <div class="pillars-grid">
-          <div class="pillar-card card-teal">
+          <div class="pillar-card card-teal" data-reveal="up" style="--reveal-delay: 0ms;">
             <div class="pillar-glow"></div>
             <div class="pillar-icon-wrap">
               <i class="fa-solid fa-globe"></i>
@@ -294,7 +367,7 @@
             </a>
           </div>
 
-          <div class="pillar-card card-dark">
+          <div class="pillar-card card-dark" data-reveal="up" style="--reveal-delay: 90ms;">
             <div class="pillar-glow"></div>
             <div class="pillar-icon-wrap">
               <i class="fa-solid fa-mobile-screen-button"></i>
@@ -309,7 +382,7 @@
             </a>
           </div>
 
-          <div class="pillar-card card-gold">
+          <div class="pillar-card card-gold" data-reveal="up" style="--reveal-delay: 180ms;">
             <div class="pillar-glow"></div>
             <div class="pillar-icon-wrap">
               <i class="fa-solid fa-puzzle-piece"></i>
@@ -324,9 +397,18 @@
             </a>
           </div>
         </div>
+      </div>
+        </div>
+      </div>
+    </section>
 
+    <!-- ==================== PHILOSOPHY & METHODOLOGY SECTION (STAGE 2) ==================== -->
+    <section id="methodology" class="block section methodology-section" data-stage-index="2" data-stage-label="Philosophy" data-nav-href="#about">
+      <div class="block-scroll">
+        <div class="block-scroll-inner">
+      <div class="container">
         <!-- Methodology Highlight Card -->
-        <div class="methodology-card">
+        <div class="methodology-card" data-reveal="up">
           <div class="methodology-body">
             <span class="badge-pill sm">Engineering + Velocity</span>
             <h3 class="methodology-title">Full-Stack Architecture Meets Vibe Coding</h3>
@@ -343,14 +425,15 @@
           <div class="methodology-graphic">
             <div class="chip-frame">
               <i class="fa-solid fa-microchip chip-icon"></i>
-              <div class="circuit-ring"></div>
+              <div class="circuit-ring" aria-hidden="true"></div>
+              <div class="circuit-ring circuit-ring-outer" aria-hidden="true"></div>
             </div>
           </div>
         </div>
 
         <!-- Mission vs Technical Focus Two-Column Grid -->
         <div class="dual-grid">
-          <div class="glass-card">
+          <div class="glass-card" data-reveal="up" style="--reveal-delay: 0ms;">
             <div class="card-header-row">
               <div class="icon-bubble red"><i class="fa-solid fa-bullseye"></i></div>
               <h3 class="subcard-title">The Mission</h3>
@@ -363,7 +446,7 @@
             </ul>
           </div>
 
-          <div class="glass-card">
+          <div class="glass-card" data-reveal="up" style="--reveal-delay: 100ms;">
             <div class="card-header-row">
               <div class="icon-bubble primary"><i class="fa-solid fa-terminal"></i></div>
               <h3 class="subcard-title">Technical Focus</h3>
@@ -378,22 +461,36 @@
           </div>
         </div>
       </div>
+        </div>
+      </div>
     </section>
 
-    <!-- ==================== THE POWER STACK SECTION ==================== -->
-    <section id="stack" class="section stack-section">
+    <!-- ==================== THE POWER STACK SECTION (STAGE 3) ==================== -->
+    <section id="stack" class="block section stack-section" data-stage-index="3" data-stage-label="Power Stack" data-nav-href="#stack">
+      <div class="block-scroll">
+        <div class="block-scroll-inner">
       <div class="container">
-        <div class="section-header text-center">
+        <div class="section-header text-center" data-reveal="up">
           <span class="section-tag">The Infrastructure</span>
           <h2 class="section-title">The Power Stack</h2>
-          <div class="section-decor"></div>
+          <div class="section-decor" aria-hidden="true">
+            <svg class="section-scribble-svg" viewBox="0 0 120 14" fill="none" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="scribble-grad-stack" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#00876c" />
+                  <stop offset="100%" stop-color="#ffde59" />
+                </linearGradient>
+              </defs>
+              <path class="section-scribble-path" d="M4 10C34 3 86 2.5 116 8.8" stroke="url(#scribble-grad-stack)" stroke-width="4" stroke-linecap="round" />
+            </svg>
+          </div>
           <p class="section-lead">
             Curated, production-tested technologies powering resilient web applications, mobile software, and intelligent workflows.
           </p>
         </div>
 
         <!-- Grouped Orbit / Cluster + Spotlight -->
-        <div class="stack-orbit-layout" id="stack-orbit-layout">
+        <div class="stack-orbit-layout" id="stack-orbit-layout" data-reveal="up">
           <!-- Left / Top: Orbital Cluster Stage (collapses to pill row on mobile) -->
           <div class="stack-orbit-stage" id="stack-orbit-stage" role="group" aria-label="Technology stack clusters">
             <div class="orbit-ring orbit-ring-outer" aria-hidden="true"></div>
@@ -638,7 +735,7 @@
         </div>
 
         <!-- Custom Stacks CTA Banner -->
-        <div class="stack-inquiry-box">
+        <div class="stack-inquiry-box" data-reveal="up">
           <div class="inquiry-icon"><i class="fa-solid fa-code-merge"></i></div>
           <div class="inquiry-info">
             <h4 class="inquiry-title">Need a tailor-made tech stack for your idea?</h4>
@@ -647,22 +744,36 @@
           <a href="#contact" class="btn btn-outline btn-sm">Inquire Custom Stack</a>
         </div>
       </div>
+        </div>
+      </div>
     </section>
 
-    <!-- ==================== FEATURED PROJECTS SECTION ==================== -->
-    <section id="projects" class="section projects-section">
+    <!-- ==================== FEATURED PROJECTS SECTION (STAGE 4) ==================== -->
+    <section id="projects" class="block section projects-section" data-stage-index="4" data-stage-label="Projects" data-nav-href="#projects">
+      <div class="block-scroll">
+        <div class="block-scroll-inner">
       <div class="container">
-        <div class="section-header text-center">
+        <div class="section-header text-center" data-reveal="up">
           <span class="section-tag">Craft &amp; Code</span>
           <h2 class="section-title">Featured Projects</h2>
-          <div class="section-decor"></div>
+          <div class="section-decor" aria-hidden="true">
+            <svg class="section-scribble-svg" viewBox="0 0 120 14" fill="none" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="scribble-grad-projects" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#00876c" />
+                  <stop offset="100%" stop-color="#ffde59" />
+                </linearGradient>
+              </defs>
+              <path class="section-scribble-path" d="M4 10C34 3 86 2.5 116 8.8" stroke="url(#scribble-grad-projects)" stroke-width="4" stroke-linecap="round" />
+            </svg>
+          </div>
           <p class="section-lead">
             Real-world systems, educational hubs, rooted Android utilities, and AI experiments built with focus on speed and usability.
           </p>
         </div>
 
         <!-- Project Filters & View Mode Toolbar -->
-        <div class="projects-toolbar">
+        <div class="projects-toolbar" data-reveal="up">
           <div class="category-tabs" id="project-filters" role="tablist" aria-label="Project Category Filters">
             <button class="tab-btn active" data-filter="all" role="tab" aria-selected="true">All Projects (11)</button>
             <button class="tab-btn" data-filter="web" role="tab" aria-selected="false">Web &amp; Full-Stack</button>
@@ -690,7 +801,7 @@
         </div>
 
         <!-- Projects Stage: toggles cleanly between Stacked Deck and All Index Grid -->
-        <div class="projects-stage" id="projects-stage" data-view="deck">
+        <div class="projects-stage" id="projects-stage" data-view="deck" data-reveal="up">
           <div class="projects-grid" id="projects-grid" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Featured projects deck. Use Left and Right arrow keys or Prev and Next buttons to navigate.">
             <!-- Project: DayFlow Hub PWA -->
             <article class="project-card" data-category="web" data-tech="cloudflare,hono,react,javascript,typescript,pwa,gemini,github-actions">
@@ -1084,41 +1195,29 @@
           <p class="deck-hint" id="deck-hint">Swipe card, click arrows, or press &larr; / &rarr;</p>
         </div>
       </div>
-    </section>
-
-    <!-- ==================== CALL TO ACTION BANNER ==================== -->
-    <section class="cta-section">
-      <div class="container">
-        <div class="cta-banner-card">
-          <div class="cta-ambient-glow" aria-hidden="true"></div>
-          <div class="cta-content">
-            <span class="badge-pill cta-badge">Available for Engagements</span>
-            <h2 class="cta-heading">Ready to build the future of the web?</h2>
-            <p class="cta-paragraph">
-              Currently accepting new client projects, open-source collaborations, and developer tooling consulting. Let's create something high-performance and intentional.
-            </p>
-            <div class="cta-buttons">
-              <a href="#contact" class="btn btn-accent btn-lg">
-                <span>Start a Conversation</span>
-                <i class="fa-solid fa-arrow-right"></i>
-              </a>
-              <a href="mailto:contact@paulrajeevan.com" class="btn btn-glass btn-lg">
-                <i class="fa-solid fa-envelope"></i>
-                <span>Direct Email</span>
-              </a>
-            </div>
-          </div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== CONTACT SECTION ==================== -->
-    <section id="contact" class="section contact-section">
-      <div class="container">
-        <div class="section-header text-center">
+    <!-- ==================== CONTACT SECTION (STAGE 5) ==================== -->
+    <section id="contact" class="block section contact-section" data-stage-index="5" data-stage-label="Contact" data-nav-href="#contact">
+      <div class="block-scroll">
+        <div class="block-scroll-inner">
+      <div class="container contact-inner-container">
+        <div class="section-header text-center" data-reveal="up">
           <span class="section-tag">Direct Line</span>
           <h2 class="section-title">Get In Touch</h2>
-          <div class="section-decor"></div>
+          <div class="section-decor" aria-hidden="true">
+            <svg class="section-scribble-svg" viewBox="0 0 120 14" fill="none" preserveAspectRatio="none">
+              <defs>
+                <linearGradient id="scribble-grad-contact" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#00876c" />
+                  <stop offset="100%" stop-color="#ffde59" />
+                </linearGradient>
+              </defs>
+              <path class="section-scribble-path" d="M4 10C34 3 86 2.5 116 8.8" stroke="url(#scribble-grad-contact)" stroke-width="4" stroke-linecap="round" />
+            </svg>
+          </div>
           <p class="section-lead">
             Have questions, feedback, or want to collaborate on a project? Send a message and let's bring your vision to life.
           </p>
@@ -1126,7 +1225,7 @@
 
         <div class="contact-grid">
           <!-- Card 1: Direct Email -->
-          <div class="contact-card card-featured">
+          <div class="contact-card card-featured" data-reveal="up" style="--reveal-delay: 0ms;">
             <div class="card-icon-bubble primary">
               <i class="fa-solid fa-envelope"></i>
             </div>
@@ -1149,7 +1248,7 @@
           </div>
 
           <!-- Card 2: Professional Networks -->
-          <div class="contact-card">
+          <div class="contact-card" data-reveal="up" style="--reveal-delay: 90ms;">
             <div class="card-icon-bubble blue">
               <i class="fa-brands fa-linkedin-in"></i>
             </div>
@@ -1178,7 +1277,7 @@
           </div>
 
           <!-- Card 3: Location & Collaboration Status -->
-          <div class="contact-card">
+          <div class="contact-card" data-reveal="up" style="--reveal-delay: 180ms;">
             <div class="card-icon-bubble green">
               <i class="fa-solid fa-earth-americas"></i>
             </div>
@@ -1198,11 +1297,42 @@
           </div>
         </div>
       </div>
+        </div>
+      </div>
     </section>
-  </main>
 
-  <!-- ==================== FOOTER ==================== -->
-  <footer class="site-footer">
+    <!-- ==================== COLLABORATE CTA & FOOTER SECTION (STAGE 6) ==================== -->
+    <section id="collaborate" class="block section collaborate-section" data-stage-index="6" data-stage-label="Connect" data-nav-href="#contact">
+      <div class="block-scroll">
+        <div class="block-scroll-inner">
+      <!-- Call to Action Banner -->
+      <div class="cta-section">
+        <div class="container">
+          <div class="cta-banner-card" data-reveal="up">
+            <div class="cta-ambient-glow" aria-hidden="true"></div>
+            <div class="cta-content">
+              <span class="badge-pill cta-badge">Available for Engagements</span>
+              <h2 class="cta-heading">Ready to build the future of the web?</h2>
+              <p class="cta-paragraph">
+                Currently accepting new client projects, open-source collaborations, and developer tooling consulting. Let's create something high-performance and intentional.
+              </p>
+              <div class="cta-buttons">
+                <a href="#contact" class="btn btn-accent btn-lg">
+                  <span>Start a Conversation</span>
+                  <i class="fa-solid fa-arrow-right"></i>
+                </a>
+                <a href="mailto:contact@paulrajeevan.com" class="btn btn-glass btn-lg">
+                  <i class="fa-solid fa-envelope"></i>
+                  <span>Direct Email</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ==================== FOOTER ==================== -->
+      <footer class="site-footer">
     <div class="container footer-container">
       <div class="footer-top-grid">
         <!-- Brand Info -->
@@ -1251,7 +1381,31 @@
         </div>
       </div>
     </div>
-  </footer>
+      </footer>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== STAGE NAVIGATION RAIL ==================== -->
+  <aside class="stage-rail" id="stage-rail" aria-label="Section stage navigation">
+    <button type="button" class="stage-rail-step" id="stage-prev-btn" aria-label="Previous section" disabled>
+      <i class="fa-solid fa-chevron-up" aria-hidden="true"></i>
+    </button>
+    <div class="stage-rail-dots" role="tablist" aria-label="Jump to section">
+      <button type="button" class="stage-rail-dot is-active" data-stage-goto="0" role="tab" aria-selected="true" aria-label="Go to Home"><span class="stage-rail-tooltip">Home</span></button>
+      <button type="button" class="stage-rail-dot" data-stage-goto="1" role="tab" aria-selected="false" aria-label="Go to About"><span class="stage-rail-tooltip">About</span></button>
+      <button type="button" class="stage-rail-dot" data-stage-goto="2" role="tab" aria-selected="false" aria-label="Go to Philosophy"><span class="stage-rail-tooltip">Philosophy</span></button>
+      <button type="button" class="stage-rail-dot" data-stage-goto="3" role="tab" aria-selected="false" aria-label="Go to Power Stack"><span class="stage-rail-tooltip">Stack</span></button>
+      <button type="button" class="stage-rail-dot" data-stage-goto="4" role="tab" aria-selected="false" aria-label="Go to Projects"><span class="stage-rail-tooltip">Projects</span></button>
+      <button type="button" class="stage-rail-dot" data-stage-goto="5" role="tab" aria-selected="false" aria-label="Go to Contact"><span class="stage-rail-tooltip">Contact</span></button>
+      <button type="button" class="stage-rail-dot" data-stage-goto="6" role="tab" aria-selected="false" aria-label="Go to Connect"><span class="stage-rail-tooltip">Connect</span></button>
+    </div>
+    <span class="stage-rail-counter" id="stage-rail-counter" aria-live="polite">01 / 07</span>
+    <button type="button" class="stage-rail-step" id="stage-next-btn" aria-label="Next section">
+      <i class="fa-solid fa-chevron-down" aria-hidden="true"></i>
+    </button>
+  </aside>
 
   <!-- ==================== FLOATING QUICK SCROLL BUTTON ==================== -->
   <button id="scroll-top-btn" class="scroll-top-btn" aria-label="Scroll back to top" title="Back to top">
@@ -1323,6 +1477,6 @@
   </div>
 
   <!-- Main JavaScript File -->
-  <script src="js/main.js?v=3"></script>
+  <script src="js/main.js?v=6"></script>
 </body>
 </html>
