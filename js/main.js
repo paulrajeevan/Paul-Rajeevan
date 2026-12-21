@@ -10,6 +10,20 @@
   // Data Store: Project Details
   // ----------------------------------------------------------------------------
   const PROJECTS_DATA = {
+    'dayflow-pwa': {
+      title: 'DayFlow Hub — Passkey Productivity PWA',
+      category: 'Cloudflare Workers & D1 Full-Stack PWA',
+      description: 'A private, installable Progressive Web App running on Cloudflare Workers, Hono, and D1 SQLite that unifies Daily Journal Google Docs, Gemini AI end-of-day reviews, and a live two-way Budget Tracker Google Sheet behind hardware/biometric Passkey login.',
+      highlights: [
+        'Passwordless WebAuthn/FIDO2 Passkey authentication (Windows Hello, Touch ID, Face ID, Android fingerprint, security keys) with multi-device management and AES-256-GCM encrypted token storage.',
+        'Google Drive & Docs integration for reading, editing, creating, and running grounded 4-part Gemini AI Daily Journal reviews (Snapshot, Positives, Negatives, Improvements) with carry-over checklists.',
+        'Live two-way Google Sheets Budget Tracker (LKR) featuring descending logs (latest entry first), AI natural-language entry parsing, Recharts analytics, and formula-safe Planned Budget updates protecting SUMIFS/SUM/SPARKLINE cells.',
+        'Full CI/CD pipeline with GitHub Actions (PWA build, D1 SQL migration checks, Worker typecheck, Wrangler dry-run, live smoke tests), Dependabot, and automatic Cloudflare Workers Builds.'
+      ],
+      tags: ['Cloudflare Workers', 'Cloudflare D1', 'Hono', 'React 19', 'TypeScript', 'WebAuthn Passkeys', 'Gemini AI'],
+      link: 'https://github.com/paulrajeevan/dayflow-pwa',
+      liveUrl: 'https://dayflow-pwa.paulrajeevannimal.workers.dev'
+    },
     'uom-timetable': {
       title: 'UoM ITFac — Personal Academic Timetable PWA',
       category: 'Cloudflare Workers & D1 Full-Stack PWA',
