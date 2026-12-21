@@ -36,7 +36,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
 
   <!-- Main Stylesheet -->
-  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/style.css?v=3" />
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -392,163 +392,248 @@
           </p>
         </div>
 
-        <!-- Stack Category Filters -->
-        <div class="category-tabs" id="stack-tabs" role="tablist" aria-label="Technology Stack Filters">
-          <button class="tab-btn active" data-stack-filter="all" role="tab" aria-selected="true">All Stack (21)</button>
-          <button class="tab-btn" data-stack-filter="languages" role="tab" aria-selected="false">Languages</button>
-          <button class="tab-btn" data-stack-filter="frameworks" role="tab" aria-selected="false">Frameworks</button>
-          <button class="tab-btn" data-stack-filter="cloud" role="tab" aria-selected="false">Databases &amp; Cloud</button>
-          <button class="tab-btn" data-stack-filter="ai" role="tab" aria-selected="false">AI &amp; Models</button>
-          <button class="tab-btn" data-stack-filter="tools" role="tab" aria-selected="false">Dev &amp; Media Tools</button>
-        </div>
+        <!-- Grouped Orbit / Cluster + Spotlight -->
+        <div class="stack-orbit-layout" id="stack-orbit-layout">
+          <!-- Left / Top: Orbital Cluster Stage (collapses to pill row on mobile) -->
+          <div class="stack-orbit-stage" id="stack-orbit-stage" role="group" aria-label="Technology stack clusters">
+            <div class="orbit-ring orbit-ring-outer" aria-hidden="true"></div>
+            <div class="orbit-ring orbit-ring-inner" aria-hidden="true"></div>
 
-        <!-- Stack Grid -->
-        <div class="stack-grid" id="stack-items-grid">
-          <!-- Item: JavaScript / TypeScript -->
-          <div class="tech-card" data-category="languages">
-            <div class="tech-icon"><i class="fa-brands fa-js"></i></div>
-            <h4 class="tech-name">JavaScript &amp; TS</h4>
-            <span class="tech-tag">Frontend &amp; Backend</span>
+            <!-- Center Spotlight Hub -->
+            <div class="orbit-core" id="orbit-core" aria-live="polite">
+              <div class="orbit-core-icon" id="orbit-core-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div>
+              <span class="orbit-core-title" id="orbit-core-title">Frontend &amp; Mobile</span>
+              <span class="orbit-core-count" id="orbit-core-count">6 Tools</span>
+            </div>
+
+            <!-- 5 Cluster Nodes (positioned via --x / --y on desktop) -->
+            <button type="button" class="cluster-node is-active" data-cluster="frontend-mobile" aria-pressed="true" style="--x: 0px; --y: -134px;">
+              <i class="fa-solid fa-layer-group" aria-hidden="true"></i>
+              <span class="cluster-node-label">Frontend &amp; Mobile</span>
+              <span class="cluster-node-count">6</span>
+            </button>
+
+            <button type="button" class="cluster-node" data-cluster="backend-db" aria-pressed="false" style="--x: 128px; --y: -42px;">
+              <i class="fa-solid fa-database" aria-hidden="true"></i>
+              <span class="cluster-node-label">Backend &amp; DB</span>
+              <span class="cluster-node-count">6</span>
+            </button>
+
+            <button type="button" class="cluster-node" data-cluster="ai-automation" aria-pressed="false" style="--x: 80px; --y: 110px;">
+              <i class="fa-solid fa-brain" aria-hidden="true"></i>
+              <span class="cluster-node-label">AI &amp; Automation</span>
+              <span class="cluster-node-count">4</span>
+            </button>
+
+            <button type="button" class="cluster-node" data-cluster="cloud-edge" aria-pressed="false" style="--x: -80px; --y: 110px;">
+              <i class="fa-solid fa-cloud" aria-hidden="true"></i>
+              <span class="cluster-node-label">Cloud &amp; Edge</span>
+              <span class="cluster-node-count">3</span>
+            </button>
+
+            <button type="button" class="cluster-node" data-cluster="design-media" aria-pressed="false" style="--x: -128px; --y: -42px;">
+              <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i>
+              <span class="cluster-node-label">Design &amp; Media</span>
+              <span class="cluster-node-count">2</span>
+            </button>
           </div>
 
-          <!-- Item: Python -->
-          <div class="tech-card" data-category="languages">
-            <div class="tech-icon"><i class="fa-brands fa-python"></i></div>
-            <h4 class="tech-name">Python</h4>
-            <span class="tech-tag">Automation &amp; AI</span>
-          </div>
+          <!-- Right / Bottom: Spotlight Tech Fan-Out Panel -->
+          <div class="stack-spotlight-panel" id="stack-spotlight-panel">
+            <div class="spotlight-panel-header">
+              <div class="spotlight-heading-group">
+                <h3 class="spotlight-title" id="spotlight-cluster-title">Frontend &amp; Mobile</h3>
+                <p class="spotlight-subtitle" id="spotlight-cluster-subtitle">Web interfaces, SSR frameworks, and native/cross-platform mobile apps.</p>
+              </div>
+              <div class="spotlight-header-actions">
+                <button type="button" class="btn-pill-sm" id="stack-filter-cluster-btn">
+                  <i class="fa-solid fa-filter" aria-hidden="true"></i>
+                  <span>Filter matching projects</span>
+                </button>
+                <button type="button" class="btn-pill-sm" id="stack-show-all-btn" aria-pressed="false">
+                  <span>Show all 21</span>
+                </button>
+              </div>
+            </div>
 
-          <!-- Item: Kotlin -->
-          <div class="tech-card" data-category="languages">
-            <div class="tech-icon"><i class="fa-brands fa-android"></i></div>
-            <h4 class="tech-name">Kotlin</h4>
-            <span class="tech-tag">Android Systems</span>
-          </div>
+            <div class="cluster-panels-container" id="cluster-panels-container">
+              <!-- Cluster 1: Frontend & Mobile (6) -->
+              <div class="cluster-panel-group is-active" data-cluster-panel="frontend-mobile">
+                <div class="cluster-group-heading"><i class="fa-solid fa-layer-group" aria-hidden="true"></i> Frontend &amp; Mobile</div>
+                <button type="button" class="tech-pill" data-tech-key="javascript" data-tech-label="JavaScript &amp; TS" aria-pressed="false" style="--stagger-index: 0;">
+                  <span class="tech-pill-icon"><i class="fa-brands fa-js" aria-hidden="true"></i></span>
+                  <span class="tech-pill-text">
+                    <span class="tech-pill-name">JavaScript &amp; TS</span>
+                    <span class="tech-pill-tag">Frontend &amp; Backend</span>
+                  </span>
+                </button>
+                <button type="button" class="tech-pill" data-tech-key="html5" data-tech-label="HTML5 &amp; Tailwind" aria-pressed="false" style="--stagger-index: 1;">
+                  <span class="tech-pill-icon"><i class="fa-brands fa-html5" aria-hidden="true"></i></span>
+                  <span class="tech-pill-text">
+                    <span class="tech-pill-name">HTML5 &amp; Tailwind</span>
+                    <span class="tech-pill-tag">Modern UI &amp; Styling</span>
+                  </span>
+                </button>
+                <button type="button" class="tech-pill" data-tech-key="react" data-tech-label="React &amp; Next.js" aria-pressed="false" style="--stagger-index: 2;">
+                  <span class="tech-pill-icon"><i class="fa-brands fa-react" aria-hidden="true"></i></span>
+                  <span class="tech-pill-text">
+                    <span class="tech-pill-name">React &amp; Next.js</span>
+                    <span class="tech-pill-tag">MERN &amp; SSR / SSG</span>
+                  </span>
+                </button>
+                <button type="button" class="tech-pill" data-tech-key="pwa" data-tech-label="PWA &amp; Passkeys" aria-pressed="false" style="--stagger-index: 3;">
+                  <span class="tech-pill-icon"><i class="fa-solid fa-fingerprint" aria-hidden="true"></i></span>
+                  <span class="tech-pill-text">
+                    <span class="tech-pill-name">PWA &amp; Passkeys</span>
+                    <span class="tech-pill-tag">WebAuthn &amp; Offline</span>
+                  </span>
+                </button>
+                <button type="button" class="tech-pill" data-tech-key="flutter" data-tech-label="Flutter" aria-pressed="false" style="--stagger-index: 4;">
+                  <span class="tech-pill-icon"><i class="fa-solid fa-mobile" aria-hidden="true"></i></span>
+                  <span class="tech-pill-text">
+                    <span class="tech-pill-name">Flutter</span>
+                    <span class="tech-pill-tag">Cross-Platform UI</span>
+                  </span>
+                </button>
+                <button type="button" class="tech-pill" data-tech-key="kotlin" data-tech-label="Kotlin" aria-pressed="false" style="--stagger-index: 5;">
+                  <span class="tech-pill-icon"><i class="fa-brands fa-android" aria-hidden="true"></i></span>
+                  <span class="tech-pill-text">
+                    <span class="tech-pill-name">Kotlin</span>
+                    <span class="tech-pill-tag">Android Systems</span>
+                  </span>
+                </button>
+              </div>
 
-          <!-- Item: HTML5 & CSS3 -->
-          <div class="tech-card" data-category="languages">
-            <div class="tech-icon"><i class="fa-brands fa-html5"></i></div>
-            <h4 class="tech-name">HTML5 &amp; Tailwind</h4>
-            <span class="tech-tag">Modern UI &amp; Styling</span>
-          </div>
+              <!-- Cluster 2: Backend & Databases (6) -->
+              <div class="cluster-panel-group" data-cluster-panel="backend-db">
+                <div class="cluster-group-heading"><i class="fa-solid fa-database" aria-hidden="true"></i> Backend &amp; Databases</div>
+                <button type="button" class="tech-pill" data-tech-key="node.js" data-tech-label="Node.js" aria-pressed="false" style="--stagger-index: 0;">
+                  <span class="tech-pill-icon"><i class="fa-brands fa-node-js" aria-hidden="true"></i></span>
+                  <span class="tech-pill-text">
+                    <span class="tech-pill-name">Node.js</span>
+                    <span class="tech-pill-tag">Backend Runtime</span>
+                  </span>
+                </button>
+                <button type="button" class="tech-pill" data-tech-key="express.js" data-tech-label="Express.js" aria-pressed="false" style="--stagger-index: 1;">
+                  <span class="tech-pill-icon"><i class="fa-solid fa-server" aria-hidden="true"></i></span>
+                  <span class="tech-pill-text">
+                    <span class="tech-pill-name">Express.js</span>
+                    <span class="tech-pill-tag">REST APIs &amp; JWT</span>
+                  </span>
+                </button>
+                <button type="button" class="tech-pill" data-tech-key="hono" data-tech-label="Hono &amp; Vite" aria-pressed="false" style="--stagger-index: 2;">
+                  <span class="tech-pill-icon"><i class="fa-solid fa-bolt" aria-hidden="true"></i></span>
+                  <span class="tech-pill-text">
+                    <span class="tech-pill-name">Hono &amp; Vite</span>
+                    <span class="tech-pill-tag">Edge APIs &amp; Fast Builds</span>
+                  </span>
+                </button>
+                <button type="button" class="tech-pill" data-tech-key="mongodb" data-tech-label="MongoDB" aria-pressed="false" style="--stagger-index: 3;">
+                  <span class="tech-pill-icon"><i class="fa-solid fa-leaf" aria-hidden="true"></i></span>
+                  <span class="tech-pill-text">
+                    <span class="tech-pill-name">MongoDB</span>
+                    <span class="tech-pill-tag">NoSQL &amp; Mongoose</span>
+                  </span>
+                </button>
+                <button type="button" class="tech-pill" data-tech-key="firebase" data-tech-label="Firebase" aria-pressed="false" style="--stagger-index: 4;">
+                  <span class="tech-pill-icon"><i class="fa-solid fa-fire" aria-hidden="true"></i></span>
+                  <span class="tech-pill-text">
+                    <span class="tech-pill-name">Firebase</span>
+                    <span class="tech-pill-tag">Realtime &amp; Auth</span>
+                  </span>
+                </button>
+                <button type="button" class="tech-pill" data-tech-key="supabase" data-tech-label="Supabase" aria-pressed="false" style="--stagger-index: 5;">
+                  <span class="tech-pill-icon"><i class="fa-solid fa-database" aria-hidden="true"></i></span>
+                  <span class="tech-pill-text">
+                    <span class="tech-pill-name">Supabase</span>
+                    <span class="tech-pill-tag">Postgres BaaS</span>
+                  </span>
+                </button>
+              </div>
 
-          <!-- Item: Next.js & React -->
-          <div class="tech-card" data-category="frameworks">
-            <div class="tech-icon"><i class="fa-brands fa-react"></i></div>
-            <h4 class="tech-name">React &amp; Next.js</h4>
-            <span class="tech-tag">MERN &amp; SSR / SSG</span>
-          </div>
+              <!-- Cluster 3: AI & Automation (4) -->
+              <div class="cluster-panel-group" data-cluster-panel="ai-automation">
+                <div class="cluster-group-heading"><i class="fa-solid fa-brain" aria-hidden="true"></i> AI &amp; Automation</div>
+                <button type="button" class="tech-pill" data-tech-key="python" data-tech-label="Python" aria-pressed="false" style="--stagger-index: 0;">
+                  <span class="tech-pill-icon"><i class="fa-brands fa-python" aria-hidden="true"></i></span>
+                  <span class="tech-pill-text">
+                    <span class="tech-pill-name">Python</span>
+                    <span class="tech-pill-tag">Automation &amp; AI</span>
+                  </span>
+                </button>
+                <button type="button" class="tech-pill" data-tech-key="gemini" data-tech-label="Gemini &amp; GPT-4o" aria-pressed="false" style="--stagger-index: 1;">
+                  <span class="tech-pill-icon"><i class="fa-solid fa-brain" aria-hidden="true"></i></span>
+                  <span class="tech-pill-text">
+                    <span class="tech-pill-name">Gemini &amp; GPT-4o</span>
+                    <span class="tech-pill-tag">Agentic LLMs</span>
+                  </span>
+                </button>
+                <button type="button" class="tech-pill" data-tech-key="ollama" data-tech-label="Ollama" aria-pressed="false" style="--stagger-index: 2;">
+                  <span class="tech-pill-icon"><i class="fa-solid fa-robot" aria-hidden="true"></i></span>
+                  <span class="tech-pill-text">
+                    <span class="tech-pill-name">Ollama</span>
+                    <span class="tech-pill-tag">Local Privacy AI</span>
+                  </span>
+                </button>
+                <button type="button" class="tech-pill" data-tech-key="antigravity" data-tech-label="Antigravity IDE" aria-pressed="false" style="--stagger-index: 3;">
+                  <span class="tech-pill-icon"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i></span>
+                  <span class="tech-pill-text">
+                    <span class="tech-pill-name">Antigravity IDE</span>
+                    <span class="tech-pill-tag">Vibe Coding Hub</span>
+                  </span>
+                </button>
+              </div>
 
-          <!-- Item: Node.js -->
-          <div class="tech-card" data-category="frameworks">
-            <div class="tech-icon"><i class="fa-brands fa-node-js"></i></div>
-            <h4 class="tech-name">Node.js</h4>
-            <span class="tech-tag">Backend Runtime</span>
-          </div>
+              <!-- Cluster 4: Cloud & Edge (3) -->
+              <div class="cluster-panel-group" data-cluster-panel="cloud-edge">
+                <div class="cluster-group-heading"><i class="fa-solid fa-cloud" aria-hidden="true"></i> Cloud &amp; Edge</div>
+                <button type="button" class="tech-pill" data-tech-key="cloudflare" data-tech-label="Cloudflare Workers &amp; D1" aria-pressed="false" style="--stagger-index: 0;">
+                  <span class="tech-pill-icon"><i class="fa-solid fa-cloud" aria-hidden="true"></i></span>
+                  <span class="tech-pill-text">
+                    <span class="tech-pill-name">Cloudflare Workers &amp; D1</span>
+                    <span class="tech-pill-tag">Edge APIs, D1 &amp; Assets</span>
+                  </span>
+                </button>
+                <button type="button" class="tech-pill" data-tech-key="vercel" data-tech-label="Vercel" aria-pressed="false" style="--stagger-index: 1;">
+                  <span class="tech-pill-icon"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i></span>
+                  <span class="tech-pill-text">
+                    <span class="tech-pill-name">Vercel</span>
+                    <span class="tech-pill-tag">Static &amp; Serverless CI</span>
+                  </span>
+                </button>
+                <button type="button" class="tech-pill" data-tech-key="github-actions" data-tech-label="GitHub Actions" aria-pressed="false" style="--stagger-index: 2;">
+                  <span class="tech-pill-icon"><i class="fa-brands fa-github" aria-hidden="true"></i></span>
+                  <span class="tech-pill-text">
+                    <span class="tech-pill-name">GitHub Actions</span>
+                    <span class="tech-pill-tag">CI/CD &amp; Automation</span>
+                  </span>
+                </button>
+              </div>
 
-          <!-- Item: Express.js -->
-          <div class="tech-card" data-category="frameworks">
-            <div class="tech-icon"><i class="fa-solid fa-server"></i></div>
-            <h4 class="tech-name">Express.js</h4>
-            <span class="tech-tag">REST APIs &amp; JWT</span>
-          </div>
+              <!-- Cluster 5: Design & Media (2) -->
+              <div class="cluster-panel-group" data-cluster-panel="design-media">
+                <div class="cluster-group-heading"><i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Design &amp; Media</div>
+                <button type="button" class="tech-pill" data-tech-key="figma" data-tech-label="Figma" aria-pressed="false" style="--stagger-index: 0;">
+                  <span class="tech-pill-icon"><i class="fa-brands fa-figma" aria-hidden="true"></i></span>
+                  <span class="tech-pill-text">
+                    <span class="tech-pill-name">Figma</span>
+                    <span class="tech-pill-tag">UI/UX Prototyping</span>
+                  </span>
+                </button>
+                <button type="button" class="tech-pill" data-tech-key="resolve" data-tech-label="Resolve" aria-pressed="false" style="--stagger-index: 1;">
+                  <span class="tech-pill-icon"><i class="fa-solid fa-film" aria-hidden="true"></i></span>
+                  <span class="tech-pill-text">
+                    <span class="tech-pill-name">Resolve</span>
+                    <span class="tech-pill-tag">Visual Production</span>
+                  </span>
+                </button>
+              </div>
+            </div>
 
-          <!-- Item: Hono & Vite -->
-          <div class="tech-card" data-category="frameworks">
-            <div class="tech-icon"><i class="fa-solid fa-bolt"></i></div>
-            <h4 class="tech-name">Hono &amp; Vite</h4>
-            <span class="tech-tag">Edge APIs &amp; Fast Builds</span>
-          </div>
-
-          <!-- Item: PWA & Passkeys -->
-          <div class="tech-card" data-category="frameworks">
-            <div class="tech-icon"><i class="fa-solid fa-fingerprint"></i></div>
-            <h4 class="tech-name">PWA &amp; Passkeys</h4>
-            <span class="tech-tag">WebAuthn &amp; Offline</span>
-          </div>
-
-          <!-- Item: Flutter -->
-          <div class="tech-card" data-category="frameworks">
-            <div class="tech-icon"><i class="fa-solid fa-mobile"></i></div>
-            <h4 class="tech-name">Flutter</h4>
-            <span class="tech-tag">Cross-Platform UI</span>
-          </div>
-
-          <!-- Item: MongoDB -->
-          <div class="tech-card" data-category="cloud">
-            <div class="tech-icon"><i class="fa-solid fa-leaf"></i></div>
-            <h4 class="tech-name">MongoDB</h4>
-            <span class="tech-tag">NoSQL &amp; Mongoose</span>
-          </div>
-
-          <!-- Item: Firebase -->
-          <div class="tech-card" data-category="cloud">
-            <div class="tech-icon"><i class="fa-solid fa-fire"></i></div>
-            <h4 class="tech-name">Firebase</h4>
-            <span class="tech-tag">Realtime &amp; Auth</span>
-          </div>
-
-          <!-- Item: Supabase -->
-          <div class="tech-card" data-category="cloud">
-            <div class="tech-icon"><i class="fa-solid fa-database"></i></div>
-            <h4 class="tech-name">Supabase</h4>
-            <span class="tech-tag">Postgres BaaS</span>
-          </div>
-
-          <!-- Item: Cloudflare Workers & D1 -->
-          <div class="tech-card" data-category="cloud">
-            <div class="tech-icon"><i class="fa-solid fa-cloud"></i></div>
-            <h4 class="tech-name">Cloudflare Workers &amp; D1</h4>
-            <span class="tech-tag">Edge APIs, D1 &amp; Assets</span>
-          </div>
-
-          <!-- Item: Vercel -->
-          <div class="tech-card" data-category="cloud">
-            <div class="tech-icon"><i class="fa-solid fa-arrow-up-right-from-square"></i></div>
-            <h4 class="tech-name">Vercel</h4>
-            <span class="tech-tag">Static &amp; Serverless CI</span>
-          </div>
-
-          <!-- Item: Gemini & GPT-4o -->
-          <div class="tech-card" data-category="ai">
-            <div class="tech-icon"><i class="fa-solid fa-brain"></i></div>
-            <h4 class="tech-name">Gemini &amp; GPT-4o</h4>
-            <span class="tech-tag">Agentic LLMs</span>
-          </div>
-
-          <!-- Item: Ollama (Local AI) -->
-          <div class="tech-card" data-category="ai">
-            <div class="tech-icon"><i class="fa-solid fa-robot"></i></div>
-            <h4 class="tech-name">Ollama</h4>
-            <span class="tech-tag">Local Privacy AI</span>
-          </div>
-
-          <!-- Item: Antigravity IDE -->
-          <div class="tech-card" data-category="ai">
-            <div class="tech-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-            <h4 class="tech-name">Antigravity IDE</h4>
-            <span class="tech-tag">Vibe Coding Hub</span>
-          </div>
-
-          <!-- Item: GitHub Actions -->
-          <div class="tech-card" data-category="tools">
-            <div class="tech-icon"><i class="fa-brands fa-github"></i></div>
-            <h4 class="tech-name">GitHub Actions</h4>
-            <span class="tech-tag">CI/CD &amp; Automation</span>
-          </div>
-
-          <!-- Item: Figma -->
-          <div class="tech-card" data-category="tools">
-            <div class="tech-icon"><i class="fa-brands fa-figma"></i></div>
-            <h4 class="tech-name">Figma</h4>
-            <span class="tech-tag">UI/UX Prototyping</span>
-          </div>
-
-          <!-- Item: DaVinci Resolve -->
-          <div class="tech-card" data-category="tools">
-            <div class="tech-icon"><i class="fa-solid fa-film"></i></div>
-            <h4 class="tech-name">Resolve</h4>
-            <span class="tech-tag">Visual Production</span>
+            <div class="stack-filter-status" id="stack-filter-status" aria-live="polite">
+              <i class="fa-solid fa-circle-info" aria-hidden="true"></i>
+              <span>Click any tech pill to filter matching projects below</span>
+            </div>
           </div>
         </div>
 
@@ -576,382 +661,427 @@
           </p>
         </div>
 
-        <!-- Project Filter Buttons -->
-        <div class="category-tabs" id="project-filters" role="tablist" aria-label="Project Category Filters">
-          <button class="tab-btn active" data-filter="all" role="tab" aria-selected="true">All Projects (11)</button>
-          <button class="tab-btn" data-filter="web" role="tab" aria-selected="false">Web &amp; Full-Stack</button>
-          <button class="tab-btn" data-filter="mobile" role="tab" aria-selected="false">Mobile &amp; Android</button>
-          <button class="tab-btn" data-filter="ai" role="tab" aria-selected="false">AI &amp; Vision</button>
-          <button class="tab-btn" data-filter="tools" role="tab" aria-selected="false">Systems &amp; Tools</button>
+        <!-- Project Filters & View Mode Toolbar -->
+        <div class="projects-toolbar">
+          <div class="category-tabs" id="project-filters" role="tablist" aria-label="Project Category Filters">
+            <button class="tab-btn active" data-filter="all" role="tab" aria-selected="true">All Projects (11)</button>
+            <button class="tab-btn" data-filter="web" role="tab" aria-selected="false">Web &amp; Full-Stack</button>
+            <button class="tab-btn" data-filter="mobile" role="tab" aria-selected="false">Mobile &amp; Android</button>
+            <button class="tab-btn" data-filter="ai" role="tab" aria-selected="false">AI &amp; Vision</button>
+            <button class="tab-btn" data-filter="tools" role="tab" aria-selected="false">Systems &amp; Tools</button>
+          </div>
+
+          <button type="button" id="projects-view-toggle" class="btn btn-glass btn-sm projects-view-toggle" aria-pressed="false" aria-controls="projects-grid">
+            <i class="fa-solid fa-table-cells-large" aria-hidden="true"></i>
+            <span>View all index</span>
+          </button>
         </div>
 
-        <!-- Projects Grid -->
-        <div class="projects-grid" id="projects-grid">
-          <!-- Project: DayFlow Hub PWA -->
-          <article class="project-card" data-category="web">
-            <div class="project-card-banner banner-purple">
-              <span class="project-category-badge">Cloudflare Workers &amp; D1</span>
-              <div class="project-banner-icon"><i class="fa-solid fa-fingerprint"></i></div>
-            </div>
-            <div class="project-card-body">
-              <div class="project-meta-row">
-                <span class="project-status live"><i class="fa-solid fa-circle"></i> Live PWA</span>
-                <span class="project-stars"><i class="fa-solid fa-shield-halved"></i> Passkey + AI</span>
-              </div>
-              <h3 class="project-title">DayFlow Hub PWA</h3>
-              <p class="project-description">
-                Passkey-protected Progressive Web App on Cloudflare Workers &amp; D1 for managing Daily Journal Google Docs (with Gemini AI end-of-day reviews) and a live two-way, formula-safe Budget Tracker Google Sheet — complete with GitHub Actions CI/CD and automated Workers Builds.
-              </p>
-              <div class="project-tags">
-                <span class="tag">Cloudflare Workers</span>
-                <span class="tag">Cloudflare D1</span>
-                <span class="tag">React 19</span>
-                <span class="tag">TypeScript</span>
-                <span class="tag">WebAuthn Passkeys</span>
-                <span class="tag">Gemini AI</span>
-              </div>
-              <div class="project-actions">
-                <button class="btn btn-sm btn-glass view-project-details" data-project-id="dayflow-pwa">
-                  <i class="fa-solid fa-circle-info"></i> Details
-                </button>
-                <a href="https://dayflow-pwa.paulrajeevannimal.workers.dev" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glass">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live
-                </a>
-                <a href="https://github.com/paulrajeevan/dayflow-pwa" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-                  <i class="fa-brands fa-github"></i> Repo
-                </a>
-              </div>
-            </div>
-          </article>
+        <!-- Active Cross-Filter Badge (shown when filtering from Power Stack) -->
+        <div class="active-filter-bar hidden" id="projects-stack-filter-bar" role="status" aria-live="polite">
+          <span class="active-filter-badge">
+            <i class="fa-solid fa-filter" aria-hidden="true"></i>
+            <span id="active-filter-text"></span>
+          </span>
+          <button type="button" id="clear-stack-filter-btn" class="btn btn-outline btn-sm">
+            <span>Clear filter</span>
+            <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+          </button>
+        </div>
 
-          <!-- Project: UoM ITFac Timetable PWA -->
-          <article class="project-card" data-category="web">
-            <div class="project-card-banner banner-blue">
-              <span class="project-category-badge">Cloudflare Workers &amp; D1</span>
-              <div class="project-banner-icon"><i class="fa-solid fa-calendar-days"></i></div>
-            </div>
-            <div class="project-card-body">
-              <div class="project-meta-row">
-                <span class="project-status live"><i class="fa-solid fa-circle"></i> Live PWA</span>
-                <span class="project-stars"><i class="fa-solid fa-graduation-cap"></i> UoM ITFac</span>
+        <!-- Projects Stage: toggles cleanly between Stacked Deck and All Index Grid -->
+        <div class="projects-stage" id="projects-stage" data-view="deck">
+          <div class="projects-grid" id="projects-grid" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Featured projects deck. Use Left and Right arrow keys or Prev and Next buttons to navigate.">
+            <!-- Project: DayFlow Hub PWA -->
+            <article class="project-card" data-category="web" data-tech="cloudflare,hono,react,javascript,typescript,pwa,gemini,github-actions">
+              <div class="project-card-banner banner-purple">
+                <span class="project-category-badge">Cloudflare Workers &amp; D1</span>
+                <div class="project-banner-icon"><i class="fa-solid fa-fingerprint"></i></div>
               </div>
-              <h3 class="project-title">UoM ITFac Timetable PWA</h3>
-              <p class="project-description">
-                Mobile-first Progressive Web App for UoM ITFac students that parses official PDF/Excel timetables and LMS lab/group allocations. Includes Smart Paste schedule overrides, a Strike/Online VC Hub, private D1 session auth, and native PWA Web Push class reminders via Cloudflare Cron.
-              </p>
-              <div class="project-tags">
-                <span class="tag">Cloudflare Workers</span>
-                <span class="tag">Cloudflare D1</span>
-                <span class="tag">React 19</span>
-                <span class="tag">TypeScript</span>
-                <span class="tag">PWA / Web Push</span>
+              <div class="project-card-body">
+                <div class="project-meta-row">
+                  <span class="project-status live"><i class="fa-solid fa-circle"></i> Live PWA</span>
+                  <span class="project-stars"><i class="fa-solid fa-shield-halved"></i> Passkey + AI</span>
+                </div>
+                <h3 class="project-title">DayFlow Hub PWA</h3>
+                <p class="project-description">
+                  Passkey-protected Progressive Web App on Cloudflare Workers &amp; D1 for managing Daily Journal Google Docs (with Gemini AI end-of-day reviews) and a live two-way, formula-safe Budget Tracker Google Sheet — complete with GitHub Actions CI/CD and automated Workers Builds.
+                </p>
+                <div class="project-tags">
+                  <span class="tag">Cloudflare Workers</span>
+                  <span class="tag">Cloudflare D1</span>
+                  <span class="tag">React 19</span>
+                  <span class="tag">TypeScript</span>
+                  <span class="tag">WebAuthn Passkeys</span>
+                  <span class="tag">Gemini AI</span>
+                </div>
+                <div class="project-actions">
+                  <button class="btn btn-sm btn-glass view-project-details" data-project-id="dayflow-pwa">
+                    <i class="fa-solid fa-circle-info"></i> Details
+                  </button>
+                  <a href="https://dayflow-pwa.paulrajeevannimal.workers.dev" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glass">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Live
+                  </a>
+                  <a href="https://github.com/paulrajeevan/dayflow-pwa" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                    <i class="fa-brands fa-github"></i> Repo
+                  </a>
+                </div>
               </div>
-              <div class="project-actions">
-                <button class="btn btn-sm btn-glass view-project-details" data-project-id="uom-timetable">
-                  <i class="fa-solid fa-circle-info"></i> Details
-                </button>
-                <a href="https://uom-timetable.paulrajeevannimal.workers.dev" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glass">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live
-                </a>
-                <a href="https://github.com/paulrajeevan/uom-timetable" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-                  <i class="fa-brands fa-github"></i> Repo
-                </a>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Project 0: UoM FIT B26 Group Finder -->
-          <article class="project-card" data-category="web">
-            <div class="project-card-banner banner-gold">
-              <span class="project-category-badge">Cloudflare Workers &amp; D1</span>
-              <div class="project-banner-icon"><i class="fa-solid fa-microchip"></i></div>
-            </div>
-            <div class="project-card-body">
-              <div class="project-meta-row">
-                <span class="project-status live"><i class="fa-solid fa-circle"></i> Live Platform</span>
-                <span class="project-stars"><i class="fa-solid fa-microchip"></i> UoM FIT B26</span>
+            <!-- Project: UoM ITFac Timetable PWA -->
+            <article class="project-card" data-category="web" data-tech="cloudflare,react,javascript,typescript,html5,tailwind,pwa">
+              <div class="project-card-banner banner-blue">
+                <span class="project-category-badge">Cloudflare Workers &amp; D1</span>
+                <div class="project-banner-icon"><i class="fa-solid fa-calendar-days"></i></div>
               </div>
-              <h3 class="project-title">UoM FIT B26 Group Finder</h3>
-              <p class="project-description">
-                Zero-cost group &amp; member matchmaking web platform for University of Moratuwa FIT Batch 26 Microcontroller projects (IS1901/IN1901). Enforces 5-member, 3-district, and stream/gender rules with student profiles, smart group merges, and Rep/Admin panels.
-              </p>
-              <div class="project-tags">
-                <span class="tag">Cloudflare Workers</span>
-                <span class="tag">Cloudflare D1</span>
-                <span class="tag">JavaScript</span>
-                <span class="tag">HTML5 / CSS3</span>
-                <span class="tag">REST API</span>
+              <div class="project-card-body">
+                <div class="project-meta-row">
+                  <span class="project-status live"><i class="fa-solid fa-circle"></i> Live PWA</span>
+                  <span class="project-stars"><i class="fa-solid fa-graduation-cap"></i> UoM ITFac</span>
+                </div>
+                <h3 class="project-title">UoM ITFac Timetable PWA</h3>
+                <p class="project-description">
+                  Mobile-first Progressive Web App for UoM ITFac students that parses official PDF/Excel timetables and LMS lab/group allocations. Includes Smart Paste schedule overrides, a Strike/Online VC Hub, private D1 session auth, and native PWA Web Push class reminders via Cloudflare Cron.
+                </p>
+                <div class="project-tags">
+                  <span class="tag">Cloudflare Workers</span>
+                  <span class="tag">Cloudflare D1</span>
+                  <span class="tag">React 19</span>
+                  <span class="tag">TypeScript</span>
+                  <span class="tag">PWA / Web Push</span>
+                </div>
+                <div class="project-actions">
+                  <button class="btn btn-sm btn-glass view-project-details" data-project-id="uom-timetable">
+                    <i class="fa-solid fa-circle-info"></i> Details
+                  </button>
+                  <a href="https://uom-timetable.paulrajeevannimal.workers.dev" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glass">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Live
+                  </a>
+                  <a href="https://github.com/paulrajeevan/uom-timetable" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                    <i class="fa-brands fa-github"></i> Repo
+                  </a>
+                </div>
               </div>
-              <div class="project-actions">
-                <button class="btn btn-sm btn-glass view-project-details" data-project-id="fit26-groups">
-                  <i class="fa-solid fa-circle-info"></i> Details
-                </button>
-                <a href="https://fit26-groups.paulrajeevannimal.workers.dev" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glass">
-                  <i class="fa-solid fa-arrow-up-right-from-square"></i> Live
-                </a>
-                <a href="https://github.com/paulrajeevan/uom-fit-b26-groups" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-                  <i class="fa-brands fa-github"></i> Repo
-                </a>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Project 1: LearnyMo (Full-Stack MERN Platform) -->
-          <article class="project-card" data-category="web">
-            <div class="project-card-banner banner-teal">
-              <span class="project-category-badge">Full-Stack MERN</span>
-              <div class="project-banner-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
-            </div>
-            <div class="project-card-body">
-              <div class="project-meta-row">
-                <span class="project-status live"><i class="fa-solid fa-circle"></i> Live Platform</span>
-                <span class="project-stars"><i class="fa-solid fa-layer-group"></i> MERN Stack</span>
+            <!-- Project 0: UoM FIT B26 Group Finder -->
+            <article class="project-card" data-category="web" data-tech="cloudflare,javascript,html5,css3,rest api">
+              <div class="project-card-banner banner-gold">
+                <span class="project-category-badge">Cloudflare Workers &amp; D1</span>
+                <div class="project-banner-icon"><i class="fa-solid fa-microchip"></i></div>
               </div>
-              <h3 class="project-title">LearnyMo Platform</h3>
-              <p class="project-description">
-                Full-stack topic-first online learning &amp; tutoring marketplace for O/L and A/L students. Features 7 flexible class formats, live topic-demand matching, a 1–4–7 study planner, and role-based teacher verification.
-              </p>
-              <div class="project-tags">
-                <span class="tag">MongoDB</span>
-                <span class="tag">Express.js</span>
-                <span class="tag">React 19</span>
-                <span class="tag">Node.js</span>
-                <span class="tag">Tailwind CSS</span>
+              <div class="project-card-body">
+                <div class="project-meta-row">
+                  <span class="project-status live"><i class="fa-solid fa-circle"></i> Live Platform</span>
+                  <span class="project-stars"><i class="fa-solid fa-microchip"></i> UoM FIT B26</span>
+                </div>
+                <h3 class="project-title">UoM FIT B26 Group Finder</h3>
+                <p class="project-description">
+                  Zero-cost group &amp; member matchmaking web platform for University of Moratuwa FIT Batch 26 Microcontroller projects (IS1901/IN1901). Enforces 5-member, 3-district, and stream/gender rules with student profiles, smart group merges, and Rep/Admin panels.
+                </p>
+                <div class="project-tags">
+                  <span class="tag">Cloudflare Workers</span>
+                  <span class="tag">Cloudflare D1</span>
+                  <span class="tag">JavaScript</span>
+                  <span class="tag">HTML5 / CSS3</span>
+                  <span class="tag">REST API</span>
+                </div>
+                <div class="project-actions">
+                  <button class="btn btn-sm btn-glass view-project-details" data-project-id="fit26-groups">
+                    <i class="fa-solid fa-circle-info"></i> Details
+                  </button>
+                  <a href="https://fit26-groups.paulrajeevannimal.workers.dev" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-glass">
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i> Live
+                  </a>
+                  <a href="https://github.com/paulrajeevan/uom-fit-b26-groups" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                    <i class="fa-brands fa-github"></i> Repo
+                  </a>
+                </div>
               </div>
-              <div class="project-actions">
-                <button class="btn btn-sm btn-glass view-project-details" data-project-id="learnymo">
-                  <i class="fa-solid fa-circle-info"></i> Details
-                </button>
-                <a href="https://github.com/paulrajeevan/Uki-Final-Project" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-                  <i class="fa-brands fa-github"></i> Repository
-                </a>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Project 2: AL-ICT Notes Hub -->
-          <article class="project-card" data-category="web">
-            <div class="project-card-banner banner-emerald">
-              <span class="project-category-badge">Education &amp; Web</span>
-              <div class="project-banner-icon"><i class="fa-solid fa-graduation-cap"></i></div>
-            </div>
-            <div class="project-card-body">
-              <div class="project-meta-row">
-                <span class="project-status live"><i class="fa-solid fa-circle"></i> Active Hub</span>
-                <span class="project-stars"><i class="fa-solid fa-star"></i> Featured</span>
+            <!-- Project 1: LearnyMo (Full-Stack MERN Platform) -->
+            <article class="project-card" data-category="web" data-tech="mongodb,express.js,react,node.js,html5,tailwind,javascript">
+              <div class="project-card-banner banner-teal">
+                <span class="project-category-badge">Full-Stack MERN</span>
+                <div class="project-banner-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
               </div>
-              <h3 class="project-title">AL-ICT Notes Hub</h3>
-              <p class="project-description">
-                Centralized educational resource for Sri Lankan A/L students. Provides high-quality Tamil Medium ICT notes, past papers archive (2011–2024), and a verified tuition directory.
-              </p>
-              <div class="project-tags">
-                <span class="tag">HTML5 / CSS3</span>
-                <span class="tag">JavaScript</span>
-                <span class="tag">A/L ICT</span>
-                <span class="tag">Open Resource</span>
+              <div class="project-card-body">
+                <div class="project-meta-row">
+                  <span class="project-status live"><i class="fa-solid fa-circle"></i> Live Platform</span>
+                  <span class="project-stars"><i class="fa-solid fa-layer-group"></i> MERN Stack</span>
+                </div>
+                <h3 class="project-title">LearnyMo Platform</h3>
+                <p class="project-description">
+                  Full-stack topic-first online learning &amp; tutoring marketplace for O/L and A/L students. Features 7 flexible class formats, live topic-demand matching, a 1–4–7 study planner, and role-based teacher verification.
+                </p>
+                <div class="project-tags">
+                  <span class="tag">MongoDB</span>
+                  <span class="tag">Express.js</span>
+                  <span class="tag">React 19</span>
+                  <span class="tag">Node.js</span>
+                  <span class="tag">Tailwind CSS</span>
+                </div>
+                <div class="project-actions">
+                  <button class="btn btn-sm btn-glass view-project-details" data-project-id="learnymo">
+                    <i class="fa-solid fa-circle-info"></i> Details
+                  </button>
+                  <a href="https://github.com/paulrajeevan/Uki-Final-Project" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                    <i class="fa-brands fa-github"></i> Repository
+                  </a>
+                </div>
               </div>
-              <div class="project-actions">
-                <button class="btn btn-sm btn-glass view-project-details" data-project-id="al-ict">
-                  <i class="fa-solid fa-circle-info"></i> Details
-                </button>
-                <a href="https://github.com/paulrajeevan/AL-ICT" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-                  <i class="fa-brands fa-github"></i> Repository
-                </a>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Project 2: AI Gesture Snake -->
-          <article class="project-card" data-category="ai">
-            <div class="project-card-banner banner-gold">
-              <span class="project-category-badge">AI &amp; Computer Vision</span>
-              <div class="project-banner-icon"><i class="fa-solid fa-hand"></i></div>
-            </div>
-            <div class="project-card-body">
-              <div class="project-meta-row">
-                <span class="project-status ai"><i class="fa-solid fa-wand-magic-sparkles"></i> MediaPipe</span>
-                <span class="project-stars"><i class="fa-solid fa-gamepad"></i> Browser Game</span>
+            <!-- Project 2: AL-ICT Notes Hub -->
+            <article class="project-card" data-category="web" data-tech="html5,css3,javascript">
+              <div class="project-card-banner banner-emerald">
+                <span class="project-category-badge">Education &amp; Web</span>
+                <div class="project-banner-icon"><i class="fa-solid fa-graduation-cap"></i></div>
               </div>
-              <h3 class="project-title">AI Gesture Snake</h3>
-              <p class="project-description">
-                Classic Snake game steered purely with hand gestures in the browser. Powered by real-time AI hand landmark detection via MediaPipe with zero backend dependencies.
-              </p>
-              <div class="project-tags">
-                <span class="tag">MediaPipe</span>
-                <span class="tag">Computer Vision</span>
-                <span class="tag">Vanilla JS</span>
-                <span class="tag">Canvas</span>
+              <div class="project-card-body">
+                <div class="project-meta-row">
+                  <span class="project-status live"><i class="fa-solid fa-circle"></i> Active Hub</span>
+                  <span class="project-stars"><i class="fa-solid fa-star"></i> Featured</span>
+                </div>
+                <h3 class="project-title">AL-ICT Notes Hub</h3>
+                <p class="project-description">
+                  Centralized educational resource for Sri Lankan A/L students. Provides high-quality Tamil Medium ICT notes, past papers archive (2011–2024), and a verified tuition directory.
+                </p>
+                <div class="project-tags">
+                  <span class="tag">HTML5 / CSS3</span>
+                  <span class="tag">JavaScript</span>
+                  <span class="tag">A/L ICT</span>
+                  <span class="tag">Open Resource</span>
+                </div>
+                <div class="project-actions">
+                  <button class="btn btn-sm btn-glass view-project-details" data-project-id="al-ict">
+                    <i class="fa-solid fa-circle-info"></i> Details
+                  </button>
+                  <a href="https://github.com/paulrajeevan/AL-ICT" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                    <i class="fa-brands fa-github"></i> Repository
+                  </a>
+                </div>
               </div>
-              <div class="project-actions">
-                <button class="btn btn-sm btn-glass view-project-details" data-project-id="gesture-snake">
-                  <i class="fa-solid fa-circle-info"></i> Details
-                </button>
-                <a href="https://github.com/paulrajeevan/ai-gesture-snake" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-                  <i class="fa-brands fa-github"></i> Repository
-                </a>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Project 3: NetBlocker -->
-          <article class="project-card" data-category="mobile">
-            <div class="project-card-banner banner-dark">
-              <span class="project-category-badge">Android Utility</span>
-              <div class="project-banner-icon"><i class="fa-solid fa-shield-virus"></i></div>
-            </div>
-            <div class="project-card-body">
-              <div class="project-meta-row">
-                <span class="project-status root"><i class="fa-solid fa-lock"></i> Root / IPTables</span>
-                <span class="project-stars"><i class="fa-brands fa-android"></i> Kotlin</span>
+            <!-- Project 2: AI Gesture Snake -->
+            <article class="project-card" data-category="ai" data-tech="javascript,mediapipe,computer vision">
+              <div class="project-card-banner banner-gold">
+                <span class="project-category-badge">AI &amp; Computer Vision</span>
+                <div class="project-banner-icon"><i class="fa-solid fa-hand"></i></div>
               </div>
-              <h3 class="project-title">NetBlocker Android</h3>
-              <p class="project-description">
-                Android utility for rooted devices allowing users to toggle internet access (Wi-Fi / Mobile Data) on a strict per-app basis via low-level Linux IPTables rules.
-              </p>
-              <div class="project-tags">
-                <span class="tag">Kotlin</span>
-                <span class="tag">IPTables</span>
-                <span class="tag">Android Root</span>
-                <span class="tag">Firewall</span>
+              <div class="project-card-body">
+                <div class="project-meta-row">
+                  <span class="project-status ai"><i class="fa-solid fa-wand-magic-sparkles"></i> MediaPipe</span>
+                  <span class="project-stars"><i class="fa-solid fa-gamepad"></i> Browser Game</span>
+                </div>
+                <h3 class="project-title">AI Gesture Snake</h3>
+                <p class="project-description">
+                  Classic Snake game steered purely with hand gestures in the browser. Powered by real-time AI hand landmark detection via MediaPipe with zero backend dependencies.
+                </p>
+                <div class="project-tags">
+                  <span class="tag">MediaPipe</span>
+                  <span class="tag">Computer Vision</span>
+                  <span class="tag">Vanilla JS</span>
+                  <span class="tag">Canvas</span>
+                </div>
+                <div class="project-actions">
+                  <button class="btn btn-sm btn-glass view-project-details" data-project-id="gesture-snake">
+                    <i class="fa-solid fa-circle-info"></i> Details
+                  </button>
+                  <a href="https://github.com/paulrajeevan/ai-gesture-snake" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                    <i class="fa-brands fa-github"></i> Repository
+                  </a>
+                </div>
               </div>
-              <div class="project-actions">
-                <button class="btn btn-sm btn-glass view-project-details" data-project-id="netblocker">
-                  <i class="fa-solid fa-circle-info"></i> Details
-                </button>
-                <a href="https://github.com/paulrajeevan/NetBlocker" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-                  <i class="fa-brands fa-github"></i> Repository
-                </a>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Project 4: HotspotController -->
-          <article class="project-card" data-category="mobile">
-            <div class="project-card-banner banner-teal">
-              <span class="project-category-badge">Network &amp; Security</span>
-              <div class="project-banner-icon"><i class="fa-solid fa-wifi"></i></div>
-            </div>
-            <div class="project-card-body">
-              <div class="project-meta-row">
-                <span class="project-status mobile"><i class="fa-solid fa-signal"></i> Hotspot Control</span>
-                <span class="project-stars"><i class="fa-brands fa-android"></i> Kotlin</span>
+            <!-- Project 3: NetBlocker -->
+            <article class="project-card" data-category="mobile" data-tech="kotlin,android,iptables">
+              <div class="project-card-banner banner-dark">
+                <span class="project-category-badge">Android Utility</span>
+                <div class="project-banner-icon"><i class="fa-solid fa-shield-virus"></i></div>
               </div>
-              <h3 class="project-title">HotspotController</h3>
-              <p class="project-description">
-                Android hotspot controller applying dynamic iptables filtering to manage, whitelist, or ban specific connected client devices from routing data through the phone.
-              </p>
-              <div class="project-tags">
-                <span class="tag">Kotlin</span>
-                <span class="tag">Android SDK</span>
-                <span class="tag">IPTables</span>
-                <span class="tag">Networking</span>
+              <div class="project-card-body">
+                <div class="project-meta-row">
+                  <span class="project-status root"><i class="fa-solid fa-lock"></i> Root / IPTables</span>
+                  <span class="project-stars"><i class="fa-brands fa-android"></i> Kotlin</span>
+                </div>
+                <h3 class="project-title">NetBlocker Android</h3>
+                <p class="project-description">
+                  Android utility for rooted devices allowing users to toggle internet access (Wi-Fi / Mobile Data) on a strict per-app basis via low-level Linux IPTables rules.
+                </p>
+                <div class="project-tags">
+                  <span class="tag">Kotlin</span>
+                  <span class="tag">IPTables</span>
+                  <span class="tag">Android Root</span>
+                  <span class="tag">Firewall</span>
+                </div>
+                <div class="project-actions">
+                  <button class="btn btn-sm btn-glass view-project-details" data-project-id="netblocker">
+                    <i class="fa-solid fa-circle-info"></i> Details
+                  </button>
+                  <a href="https://github.com/paulrajeevan/NetBlocker" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                    <i class="fa-brands fa-github"></i> Repository
+                  </a>
+                </div>
               </div>
-              <div class="project-actions">
-                <button class="btn btn-sm btn-glass view-project-details" data-project-id="hotspot-controller">
-                  <i class="fa-solid fa-circle-info"></i> Details
-                </button>
-                <a href="https://github.com/paulrajeevan/HotspotController" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-                  <i class="fa-brands fa-github"></i> Repository
-                </a>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Project 5: HybridOS -->
-          <article class="project-card" data-category="tools">
-            <div class="project-card-banner banner-purple">
-              <span class="project-category-badge">Systems &amp; Low-Level</span>
-              <div class="project-banner-icon"><i class="fa-solid fa-microchip"></i></div>
-            </div>
-            <div class="project-card-body">
-              <div class="project-meta-row">
-                <span class="project-status systems"><i class="fa-solid fa-gear"></i> Assembly / C</span>
-                <span class="project-stars"><i class="fa-solid fa-cube"></i> Kernel Project</span>
+            <!-- Project 4: HotspotController -->
+            <article class="project-card" data-category="mobile" data-tech="kotlin,android,iptables">
+              <div class="project-card-banner banner-teal">
+                <span class="project-category-badge">Network &amp; Security</span>
+                <div class="project-banner-icon"><i class="fa-solid fa-wifi"></i></div>
               </div>
-              <h3 class="project-title">HybridOS Kernel</h3>
-              <p class="project-description">
-                A hands-on OS development exploration designed to understand low-level architecture, bootloaders, and kernel mechanisms to execute Linux and Windows workflows side-by-side.
-              </p>
-              <div class="project-tags">
-                <span class="tag">Assembly</span>
-                <span class="tag">C Kernel</span>
-                <span class="tag">OS Dev</span>
-                <span class="tag">Low-Level</span>
+              <div class="project-card-body">
+                <div class="project-meta-row">
+                  <span class="project-status mobile"><i class="fa-solid fa-signal"></i> Hotspot Control</span>
+                  <span class="project-stars"><i class="fa-brands fa-android"></i> Kotlin</span>
+                </div>
+                <h3 class="project-title">HotspotController</h3>
+                <p class="project-description">
+                  Android hotspot controller applying dynamic iptables filtering to manage, whitelist, or ban specific connected client devices from routing data through the phone.
+                </p>
+                <div class="project-tags">
+                  <span class="tag">Kotlin</span>
+                  <span class="tag">Android SDK</span>
+                  <span class="tag">IPTables</span>
+                  <span class="tag">Networking</span>
+                </div>
+                <div class="project-actions">
+                  <button class="btn btn-sm btn-glass view-project-details" data-project-id="hotspot-controller">
+                    <i class="fa-solid fa-circle-info"></i> Details
+                  </button>
+                  <a href="https://github.com/paulrajeevan/HotspotController" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                    <i class="fa-brands fa-github"></i> Repository
+                  </a>
+                </div>
               </div>
-              <div class="project-actions">
-                <button class="btn btn-sm btn-glass view-project-details" data-project-id="hybridos">
-                  <i class="fa-solid fa-circle-info"></i> Details
-                </button>
-                <a href="https://github.com/paulrajeevan/HybridOS" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-                  <i class="fa-brands fa-github"></i> Repository
-                </a>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Project 6: Local AI Telegram Bridge -->
-          <article class="project-card" data-category="ai">
-            <div class="project-card-banner banner-blue">
-              <span class="project-category-badge">AI Assistant &amp; Bot</span>
-              <div class="project-banner-icon"><i class="fa-brands fa-telegram"></i></div>
-            </div>
-            <div class="project-card-body">
-              <div class="project-meta-row">
-                <span class="project-status ai"><i class="fa-solid fa-brain"></i> Ollama LLM</span>
-                <span class="project-stars"><i class="fa-solid fa-lock"></i> 100% Private</span>
+            <!-- Project 5: HybridOS -->
+            <article class="project-card" data-category="tools" data-tech="assembly,c,os dev">
+              <div class="project-card-banner banner-purple">
+                <span class="project-category-badge">Systems &amp; Low-Level</span>
+                <div class="project-banner-icon"><i class="fa-solid fa-microchip"></i></div>
               </div>
-              <h3 class="project-title">Local AI on Telegram</h3>
-              <p class="project-description">
-                Bridge connecting locally hosted Ollama language models to Telegram bots. Enables free, totally private AI conversation without cloud API costs or data leakage.
-              </p>
-              <div class="project-tags">
-                <span class="tag">Python</span>
-                <span class="tag">Telegram API</span>
-                <span class="tag">Ollama</span>
-                <span class="tag">Local AI</span>
+              <div class="project-card-body">
+                <div class="project-meta-row">
+                  <span class="project-status systems"><i class="fa-solid fa-gear"></i> Assembly / C</span>
+                  <span class="project-stars"><i class="fa-solid fa-cube"></i> Kernel Project</span>
+                </div>
+                <h3 class="project-title">HybridOS Kernel</h3>
+                <p class="project-description">
+                  A hands-on OS development exploration designed to understand low-level architecture, bootloaders, and kernel mechanisms to execute Linux and Windows workflows side-by-side.
+                </p>
+                <div class="project-tags">
+                  <span class="tag">Assembly</span>
+                  <span class="tag">C Kernel</span>
+                  <span class="tag">OS Dev</span>
+                  <span class="tag">Low-Level</span>
+                </div>
+                <div class="project-actions">
+                  <button class="btn btn-sm btn-glass view-project-details" data-project-id="hybridos">
+                    <i class="fa-solid fa-circle-info"></i> Details
+                  </button>
+                  <a href="https://github.com/paulrajeevan/HybridOS" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                    <i class="fa-brands fa-github"></i> Repository
+                  </a>
+                </div>
               </div>
-              <div class="project-actions">
-                <button class="btn btn-sm btn-glass view-project-details" data-project-id="local-ai-telegram">
-                  <i class="fa-solid fa-circle-info"></i> Details
-                </button>
-                <a href="https://github.com/paulrajeevan" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-                  <i class="fa-brands fa-github"></i> Code
-                </a>
-              </div>
-            </div>
-          </article>
+            </article>
 
-          <!-- Project 7: RPS Computer Vision Game -->
-          <article class="project-card" data-category="ai">
-            <div class="project-card-banner banner-gold">
-              <span class="project-category-badge">Machine Learning Game</span>
-              <div class="project-banner-icon"><i class="fa-solid fa-hand-scissors"></i></div>
+            <!-- Project 6: Local AI Telegram Bridge -->
+            <article class="project-card" data-category="ai" data-tech="python,ollama,local ai">
+              <div class="project-card-banner banner-blue">
+                <span class="project-category-badge">AI Assistant &amp; Bot</span>
+                <div class="project-banner-icon"><i class="fa-brands fa-telegram"></i></div>
+              </div>
+              <div class="project-card-body">
+                <div class="project-meta-row">
+                  <span class="project-status ai"><i class="fa-solid fa-brain"></i> Ollama LLM</span>
+                  <span class="project-stars"><i class="fa-solid fa-lock"></i> 100% Private</span>
+                </div>
+                <h3 class="project-title">Local AI on Telegram</h3>
+                <p class="project-description">
+                  Bridge connecting locally hosted Ollama language models to Telegram bots. Enables free, totally private AI conversation without cloud API costs or data leakage.
+                </p>
+                <div class="project-tags">
+                  <span class="tag">Python</span>
+                  <span class="tag">Telegram API</span>
+                  <span class="tag">Ollama</span>
+                  <span class="tag">Local AI</span>
+                </div>
+                <div class="project-actions">
+                  <button class="btn btn-sm btn-glass view-project-details" data-project-id="local-ai-telegram">
+                    <i class="fa-solid fa-circle-info"></i> Details
+                  </button>
+                  <a href="https://github.com/paulrajeevan" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                    <i class="fa-brands fa-github"></i> Code
+                  </a>
+                </div>
+              </div>
+            </article>
+
+            <!-- Project 7: RPS Computer Vision Game -->
+            <article class="project-card" data-category="ai" data-tech="javascript,teachable machine,tensorflow.js">
+              <div class="project-card-banner banner-gold">
+                <span class="project-category-badge">Machine Learning Game</span>
+                <div class="project-banner-icon"><i class="fa-solid fa-hand-scissors"></i></div>
+              </div>
+              <div class="project-card-body">
+                <div class="project-meta-row">
+                  <span class="project-status web"><i class="fa-solid fa-camera"></i> Teachable Machine</span>
+                  <span class="project-stars"><i class="fa-solid fa-bolt"></i> Interactive</span>
+                </div>
+                <h3 class="project-title">Rock Paper Scissors AI</h3>
+                <p class="project-description">
+                  Browser-based interactive Rock Paper Scissors web application that predicts human moves via webcam gesture classification powered by Google Teachable Machine.
+                </p>
+                <div class="project-tags">
+                  <span class="tag">JavaScript</span>
+                  <span class="tag">Teachable Machine</span>
+                  <span class="tag">TensorFlow.js</span>
+                  <span class="tag">Webcam AI</span>
+                </div>
+                <div class="project-actions">
+                  <button class="btn btn-sm btn-glass view-project-details" data-project-id="rps-game">
+                    <i class="fa-solid fa-circle-info"></i> Details
+                  </button>
+                  <a href="https://github.com/paulrajeevan/rps-game" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
+                    <i class="fa-brands fa-github"></i> Repository
+                  </a>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Empty State (shown if a Power Stack pill has 0 matching featured projects) -->
+          <div class="projects-empty-state hidden" id="projects-empty-state" role="status">
+            <div class="empty-state-icon"><i class="fa-solid fa-layer-group" aria-hidden="true"></i></div>
+            <p class="empty-state-msg" id="projects-empty-msg">No featured projects match this filter yet.</p>
+            <button type="button" class="btn btn-primary btn-sm" id="empty-clear-filter-btn">Show all projects</button>
+          </div>
+
+          <!-- Stacked Deck Controls -->
+          <div class="deck-controls" id="deck-controls">
+            <button type="button" id="deck-prev-btn" class="btn-icon deck-nav-btn" aria-label="Previous project">
+              <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+            </button>
+
+            <div class="deck-status-col">
+              <span class="deck-counter" id="deck-counter" aria-live="polite">1 / 11</span>
+              <div class="deck-dots" id="deck-dots" role="tablist" aria-label="Jump to project"></div>
             </div>
-            <div class="project-card-body">
-              <div class="project-meta-row">
-                <span class="project-status web"><i class="fa-solid fa-camera"></i> Teachable Machine</span>
-                <span class="project-stars"><i class="fa-solid fa-bolt"></i> Interactive</span>
-              </div>
-              <h3 class="project-title">Rock Paper Scissors AI</h3>
-              <p class="project-description">
-                Browser-based interactive Rock Paper Scissors web application that predicts human moves via webcam gesture classification powered by Google Teachable Machine.
-              </p>
-              <div class="project-tags">
-                <span class="tag">JavaScript</span>
-                <span class="tag">Teachable Machine</span>
-                <span class="tag">TensorFlow.js</span>
-                <span class="tag">Webcam AI</span>
-              </div>
-              <div class="project-actions">
-                <button class="btn btn-sm btn-glass view-project-details" data-project-id="rps-game">
-                  <i class="fa-solid fa-circle-info"></i> Details
-                </button>
-                <a href="https://github.com/paulrajeevan/rps-game" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-primary">
-                  <i class="fa-brands fa-github"></i> Repository
-                </a>
-              </div>
-            </div>
-          </article>
+
+            <button type="button" id="deck-next-btn" class="btn-icon deck-nav-btn" aria-label="Next project">
+              <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+            </button>
+          </div>
+          <p class="deck-hint" id="deck-hint">Swipe card, click arrows, or press &larr; / &rarr;</p>
         </div>
       </div>
     </section>
@@ -1193,6 +1323,6 @@
   </div>
 
   <!-- Main JavaScript File -->
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=3"></script>
 </body>
 </html>

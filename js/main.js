@@ -277,66 +277,734 @@
   }
 
   // ----------------------------------------------------------------------------
-  // 4. Power Stack Category Tab Filtering
+  // 4. Power Stack Cluster Config & Orbit / Spotlight Controller
   // ----------------------------------------------------------------------------
-  const stackTabBtns = document.querySelectorAll('[data-stack-filter]');
-  const techCards = document.querySelectorAll('.tech-card');
+  // Tweak cluster names, descriptions, icons, or project-matching keywords here
+  const STACK_CLUSTERS = {
+    'frontend-mobile': {
+      title: 'Frontend & Mobile',
+      subtitle: 'Web interfaces, SSR frameworks, and native/cross-platform mobile apps.',
+      icon: 'fa-solid fa-layer-group',
+      countLabel: '6 Tools',
+      keywords: ['javascript', 'typescript', 'html5', 'tailwind', 'react', 'pwa', 'flutter', 'kotlin', 'android'],
+      categories: ['web', 'mobile']
+    },
+    'backend-db': {
+      title: 'Backend & Databases',
+      subtitle: 'API runtimes, NoSQL/SQL data stores, authentication, and realtime sync.',
+      icon: 'fa-solid fa-database',
+      countLabel: '6 Tools',
+      keywords: ['node.js', 'express.js', 'hono', 'mongodb', 'firebase', 'supabase', 'rest api'],
+      categories: ['web']
+    },
+    'ai-automation': {
+      title: 'AI & Automation',
+      subtitle: 'Agentic LLMs, local privacy inference, automation scripts, and vibe coding.',
+      icon: 'fa-solid fa-brain',
+      countLabel: '4 Tools',
+      keywords: ['python', 'gemini', 'ollama', 'antigravity', 'mediapipe', 'local ai', 'tensorflow.js'],
+      categories: ['ai']
+    },
+    'cloud-edge': {
+      title: 'Cloud & Edge',
+      subtitle: 'Edge compute, serverless deployments, DNS, and zero-latency hosting.',
+      icon: 'fa-solid fa-cloud',
+      countLabel: '3 Tools',
+      keywords: ['cloudflare', 'vercel', 'github-actions'],
+      categories: []
+    },
+    'design-media': {
+      title: 'Design & Media',
+      subtitle: 'Interface prototyping, visual storytelling, and production editing.',
+      icon: 'fa-solid fa-wand-magic-sparkles',
+      countLabel: '2 Tools',
+      keywords: ['figma', 'resolve'],
+      categories: []
+    }
+  };
 
-  stackTabBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      stackTabBtns.forEach(b => {
-        b.classList.remove('active');
-        b.setAttribute('aria-selected', 'false');
-      });
-      btn.classList.add('active');
-      btn.setAttribute('aria-selected', 'true');
+  const orbitStage = document.getElementById('stack-orbit-stage');
+  const spotlightPanel = document.getElementById('stack-spotlight-panel');
+  const orbitCoreIcon = document.getElementById('orbit-core-icon');
+  const orbitCoreTitle = document.getElementById('orbit-core-title');
+  const orbitCoreCount = document.getElementById('orbit-core-count');
+  const spotlightTitle = document.getElementById('spotlight-cluster-title');
+  const spotlightSubtitle = document.getElementById('spotlight-cluster-subtitle');
+  const clusterNodes = Array.from(document.querySelectorAll('.cluster-node[data-cluster]'));
+  const clusterPanelGroups = Array.from(document.querySelectorAll('.cluster-panel-group[data-cluster-panel]'));
+  const techPills = Array.from(document.querySelectorAll('.tech-pill[data-tech-key]'));
+  const filterClusterBtn = document.getElementById('stack-filter-cluster-btn');
+  const showAllClustersBtn = document.getElementById('stack-show-all-btn');
+  const stackFilterStatus = document.getElementById('stack-filter-status');
 
-      const filter = btn.getAttribute('data-stack-filter');
+  let activeClusterId = 'frontend-mobile';
+  let hoveredClusterId = null;
+  let showAllClusters = false;
 
-      techCards.forEach(card => {
-        const category = card.getAttribute('data-category');
-        if (filter === 'all' || category === filter) {
-          card.classList.remove('hidden');
-        } else {
-          card.classList.add('hidden');
-        }
-      });
+  // ----------------------------------------------------------------------------
+  // 5. Featured Projects Stacked Card Deck + View All Index Controller
+  // ----------------------------------------------------------------------------
+  const projectsStage = document.getElementById('projects-stage');
+  const projectsGrid = document.getElementById('projects-grid');
+  const projectTabBtns = Array.from(document.querySelectorAll('#project-filters [data-filter]'));
+  const projectCards = Array.from(document.querySelectorAll('.project-card'));
+  const viewToggleBtn = document.getElementById('projects-view-toggle');
+  const stackFilterBar = document.getElementById('projects-stack-filter-bar');
+  const activeFilterText = document.getElementById('active-filter-text');
+  const clearStackFilterBtn = document.getElementById('clear-stack-filter-btn');
+  const emptyStateEl = document.getElementById('projects-empty-state');
+  const emptyMsgEl = document.getElementById('projects-empty-msg');
+  const emptyClearBtn = document.getElementById('empty-clear-filter-btn');
+  const deckControls = document.getElementById('deck-controls');
+  const deckHint = document.getElementById('deck-hint');
+  const deckPrevBtn = document.getElementById('deck-prev-btn');
+  const deckNextBtn = document.getElementById('deck-next-btn');
+  const deckCounter = document.getElementById('deck-counter');
+  const deckDots = document.getElementById('deck-dots');
+
+  let currentProjectFilter = 'all';
+  let activeStackFilter = null; // { type: 'tech' | 'cluster', key: string, label: string }
+  let viewMode = 'deck'; // 'deck' | 'index'
+  let activeDeckIndex = 0;
+  let isAnimatingPeel = false;
+
+  const prefersReducedMotion = () =>
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function getCardTechList(card) {
+    return (card.getAttribute('data-tech') || '')
+      .split(',')
+      .map(t => t.trim().toLowerCase())
+      .filter(Boolean);
+  }
+
+  function cardMatchesStackFilter(card, filterObj) {
+    if (!filterObj) return true;
+    const cardTechs = getCardTechList(card);
+    if (filterObj.type === 'tech') {
+      return cardTechs.includes(filterObj.key.toLowerCase());
+    }
+    if (filterObj.type === 'cluster') {
+      const cluster = STACK_CLUSTERS[filterObj.key];
+      if (!cluster) return true;
+      return cluster.keywords.some(kw => cardTechs.includes(kw.toLowerCase()));
+    }
+    return true;
+  }
+
+  function getMatchingCards() {
+    return projectCards.filter(card => {
+      const category = card.getAttribute('data-category');
+      const matchesCat = currentProjectFilter === 'all' || category === currentProjectFilter;
+      const matchesStack = cardMatchesStackFilter(card, activeStackFilter);
+      return matchesCat && matchesStack;
     });
-  });
+  }
 
-  // ----------------------------------------------------------------------------
-  // 5. Featured Projects Category Filtering
-  // ----------------------------------------------------------------------------
-  const projectTabBtns = document.querySelectorAll('#project-filters [data-filter]');
-  const projectCards = document.querySelectorAll('.project-card');
+  function updateOrbitCore(clusterId) {
+    const meta = STACK_CLUSTERS[clusterId];
+    if (!meta) return;
+    if (orbitCoreIcon) {
+      orbitCoreIcon.innerHTML = `<i class="${meta.icon}" aria-hidden="true"></i>`;
+    }
+    if (orbitCoreTitle) orbitCoreTitle.textContent = meta.title;
+    if (orbitCoreCount) orbitCoreCount.textContent = meta.countLabel;
+  }
 
-  function filterProjects(filter) {
-    projectTabBtns.forEach(b => {
-      if (b.getAttribute('data-filter') === filter) {
-        b.classList.add('active');
-        b.setAttribute('aria-selected', 'true');
+  function updateSpotlightUI() {
+    const focusedId = hoveredClusterId || activeClusterId;
+    if (orbitStage) {
+      orbitStage.classList.toggle('has-spotlight', Boolean(hoveredClusterId));
+    }
+
+    clusterNodes.forEach(node => {
+      const cid = node.getAttribute('data-cluster');
+      const isSelected = cid === activeClusterId;
+      const isSpot = cid === hoveredClusterId;
+      node.classList.toggle('is-active', isSelected);
+      node.classList.toggle('is-spotlight', isSpot);
+      node.setAttribute('aria-pressed', String(isSelected));
+    });
+
+    updateOrbitCore(focusedId);
+
+    const activeMeta = STACK_CLUSTERS[activeClusterId];
+    if (activeMeta) {
+      if (spotlightTitle) {
+        spotlightTitle.textContent = showAllClusters ? 'All Technologies (21)' : activeMeta.title;
+      }
+      if (spotlightSubtitle) {
+        spotlightSubtitle.textContent = showAllClusters
+          ? 'Showing all 5 grouped clusters. Click any tech pill to filter matching projects.'
+          : activeMeta.subtitle;
+      }
+    }
+
+    if (spotlightPanel) {
+      spotlightPanel.classList.toggle('show-all-clusters', showAllClusters);
+    }
+
+    if (showAllClustersBtn) {
+      showAllClustersBtn.setAttribute('aria-pressed', String(showAllClusters));
+      const span = showAllClustersBtn.querySelector('span');
+      if (span) span.textContent = showAllClusters ? 'Focus cluster' : 'Show all 21';
+    }
+
+    if (filterClusterBtn && activeMeta) {
+      const isClusterFiltered =
+        activeStackFilter && activeStackFilter.type === 'cluster' && activeStackFilter.key === activeClusterId;
+      filterClusterBtn.setAttribute('aria-pressed', String(Boolean(isClusterFiltered)));
+      filterClusterBtn.style.display = showAllClusters ? 'none' : '';
+    }
+  }
+
+  function selectCluster(clusterId, replayAnimation = true) {
+    if (!STACK_CLUSTERS[clusterId]) return;
+    activeClusterId = clusterId;
+    showAllClusters = false;
+
+    clusterPanelGroups.forEach(group => {
+      const isTarget = group.getAttribute('data-cluster-panel') === clusterId;
+      if (isTarget && replayAnimation) {
+        group.classList.remove('is-active');
+        // Force reflow so staggered CSS animation replays cleanly
+        void group.offsetWidth;
+        group.classList.add('is-active');
       } else {
-        b.classList.remove('active');
-        b.setAttribute('aria-selected', 'false');
+        group.classList.toggle('is-active', isTarget);
       }
     });
 
-    projectCards.forEach(card => {
-      const category = card.getAttribute('data-category');
-      if (filter === 'all' || category === filter) {
-        card.classList.remove('hidden');
+    updateSpotlightUI();
+  }
+
+  function updateStackFilterUI(matchCount) {
+    techPills.forEach(pill => {
+      const key = pill.getAttribute('data-tech-key');
+      const isFiltered =
+        activeStackFilter && activeStackFilter.type === 'tech' && activeStackFilter.key === key;
+      pill.classList.toggle('is-filtered', Boolean(isFiltered));
+      pill.setAttribute('aria-pressed', String(Boolean(isFiltered)));
+    });
+
+    if (stackFilterStatus) {
+      stackFilterStatus.innerHTML = '';
+      if (activeStackFilter) {
+        const icon = document.createElement('i');
+        icon.className = 'fa-solid fa-filter';
+        icon.setAttribute('aria-hidden', 'true');
+
+        const text = document.createElement('span');
+        const labelWord = matchCount === 1 ? 'match' : 'matches';
+        text.textContent = `Filtering projects by ${activeStackFilter.label} (${matchCount} ${labelWord})`;
+
+        const actions = document.createElement('span');
+        actions.className = 'stack-status-actions';
+
+        const jumpLink = document.createElement('a');
+        jumpLink.href = '#projects';
+        jumpLink.className = 'stack-status-link';
+        jumpLink.textContent = 'Jump to Projects ↓';
+
+        const clearBtn = document.createElement('button');
+        clearBtn.type = 'button';
+        clearBtn.className = 'btn-pill-sm';
+        clearBtn.textContent = 'Clear';
+        clearBtn.addEventListener('click', () => clearStackFilter());
+
+        actions.appendChild(jumpLink);
+        actions.appendChild(clearBtn);
+        stackFilterStatus.appendChild(icon);
+        stackFilterStatus.appendChild(text);
+        stackFilterStatus.appendChild(actions);
       } else {
-        card.classList.add('hidden');
+        const icon = document.createElement('i');
+        icon.className = 'fa-solid fa-circle-info';
+        icon.setAttribute('aria-hidden', 'true');
+        const text = document.createElement('span');
+        text.textContent = 'Click any tech pill to filter matching projects below';
+        stackFilterStatus.appendChild(icon);
+        stackFilterStatus.appendChild(text);
+      }
+    }
+
+    if (stackFilterBar && activeFilterText) {
+      if (activeStackFilter) {
+        stackFilterBar.classList.remove('hidden');
+        const labelWord = matchCount === 1 ? 'project' : 'projects';
+        activeFilterText.textContent = `Stack: ${activeStackFilter.label} (${matchCount} ${labelWord})`;
+      } else {
+        stackFilterBar.classList.add('hidden');
+      }
+    }
+  }
+
+  function setStackFilter(filterObj) {
+    if (
+      activeStackFilter &&
+      filterObj &&
+      activeStackFilter.type === filterObj.type &&
+      activeStackFilter.key === filterObj.key
+    ) {
+      clearStackFilter();
+      return;
+    }
+
+    activeStackFilter = filterObj;
+    // Reset category tabs to "All" so cross-filter matches aren't accidentally hidden
+    if (filterObj) {
+      currentProjectFilter = 'all';
+      projectTabBtns.forEach(b => {
+        const isAll = b.getAttribute('data-filter') === 'all';
+        b.classList.toggle('active', isAll);
+        b.setAttribute('aria-selected', String(isAll));
+      });
+    }
+
+    activeDeckIndex = 0;
+    renderProjects();
+    updateSpotlightUI();
+
+    const projectsSection = document.getElementById('projects');
+    if (projectsSection && filterObj) {
+      const matchCount = getMatchingCards().length;
+      showToast(
+        `Filtered projects by ${filterObj.label} (${matchCount} ${matchCount === 1 ? 'match' : 'matches'})`,
+        'info',
+        2200
+      );
+    }
+  }
+
+  function clearStackFilter() {
+    activeStackFilter = null;
+    activeDeckIndex = 0;
+    renderProjects();
+    updateSpotlightUI();
+  }
+
+  function hydrateTechMatchCounts() {
+    techPills.forEach(pill => {
+      const key = (pill.getAttribute('data-tech-key') || '').toLowerCase();
+      const count = projectCards.filter(card => getCardTechList(card).includes(key)).length;
+      if (count > 0 && !pill.querySelector('.tech-match-count')) {
+        const badge = document.createElement('span');
+        badge.className = 'tech-match-count';
+        badge.textContent = String(count);
+        badge.title = `${count} featured ${count === 1 ? 'project' : 'projects'}`;
+        pill.appendChild(badge);
       }
     });
   }
 
+  // Bind Cluster Node Interactions (hover, focus, click)
+  clusterNodes.forEach(node => {
+    const cid = node.getAttribute('data-cluster');
+
+    node.addEventListener('mouseenter', () => {
+      hoveredClusterId = cid;
+      updateSpotlightUI();
+    });
+
+    node.addEventListener('mouseleave', () => {
+      hoveredClusterId = null;
+      updateSpotlightUI();
+    });
+
+    node.addEventListener('focus', () => {
+      hoveredClusterId = cid;
+      updateSpotlightUI();
+    });
+
+    node.addEventListener('blur', () => {
+      hoveredClusterId = null;
+      updateSpotlightUI();
+    });
+
+    node.addEventListener('click', () => {
+      selectCluster(cid, true);
+    });
+  });
+
+  // Bind Tech Pill Cross-Filter Clicks
+  techPills.forEach(pill => {
+    pill.addEventListener('click', () => {
+      const key = pill.getAttribute('data-tech-key');
+      const label = pill.getAttribute('data-tech-label') || key;
+      setStackFilter({ type: 'tech', key, label });
+    });
+  });
+
+  if (filterClusterBtn) {
+    filterClusterBtn.addEventListener('click', () => {
+      const meta = STACK_CLUSTERS[activeClusterId];
+      if (!meta) return;
+      setStackFilter({ type: 'cluster', key: activeClusterId, label: meta.title });
+    });
+  }
+
+  if (showAllClustersBtn) {
+    showAllClustersBtn.addEventListener('click', () => {
+      showAllClusters = !showAllClusters;
+      updateSpotlightUI();
+    });
+  }
+
+  if (clearStackFilterBtn) {
+    clearStackFilterBtn.addEventListener('click', clearStackFilter);
+  }
+
+  if (emptyClearBtn) {
+    emptyClearBtn.addEventListener('click', () => {
+      currentProjectFilter = 'all';
+      projectTabBtns.forEach(b => {
+        const isAll = b.getAttribute('data-filter') === 'all';
+        b.classList.toggle('active', isAll);
+        b.setAttribute('aria-selected', String(isAll));
+      });
+      clearStackFilter();
+    });
+  }
+
+  // Deck Height Calibration (prevents any clipping on desktop/mobile)
+  function syncDeckHeight(matchingCards) {
+    if (!projectsStage || !projectsGrid || viewMode !== 'deck' || matchingCards.length === 0) return;
+
+    let maxHeight = 495;
+    matchingCards.forEach(card => {
+      const banner = card.querySelector('.project-card-banner');
+      const body = card.querySelector('.project-card-body');
+      if (banner && body) {
+        const needed = banner.offsetHeight + body.scrollHeight + 4;
+        if (needed > maxHeight) maxHeight = needed;
+      }
+    });
+
+    projectsStage.style.setProperty('--deck-card-height', `${Math.ceil(maxHeight)}px`);
+  }
+
+  function renderDeckDots(count) {
+    if (!deckDots) return;
+    deckDots.innerHTML = '';
+
+    for (let i = 0; i < count; i += 1) {
+      const dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = `deck-dot${i === activeDeckIndex ? ' is-active' : ''}`;
+      dot.setAttribute('role', 'tab');
+      dot.setAttribute('aria-selected', String(i === activeDeckIndex));
+      dot.setAttribute('aria-label', `Go to project ${i + 1} of ${count}`);
+      dot.addEventListener('click', () => {
+        if (i === activeDeckIndex || isAnimatingPeel) return;
+        const dir = i > activeDeckIndex ? 1 : -1;
+        jumpToDeckIndex(i, dir);
+      });
+      deckDots.appendChild(dot);
+    }
+  }
+
+  function setCardInert(card, isInert) {
+    if ('inert' in card) {
+      card.inert = isInert;
+    }
+    card.setAttribute('aria-hidden', String(isInert));
+  }
+
+  function renderProjects() {
+    const matching = getMatchingCards();
+    const total = matching.length;
+
+    if (activeDeckIndex >= total) activeDeckIndex = 0;
+    if (activeDeckIndex < 0) activeDeckIndex = Math.max(0, total - 1);
+
+    if (projectsStage) {
+      projectsStage.setAttribute('data-view', viewMode);
+    }
+
+    if (viewToggleBtn) {
+      const isIndex = viewMode === 'index';
+      viewToggleBtn.setAttribute('aria-pressed', String(isIndex));
+      const icon = viewToggleBtn.querySelector('i');
+      const label = viewToggleBtn.querySelector('span');
+      if (icon) {
+        icon.className = isIndex ? 'fa-solid fa-layer-group' : 'fa-solid fa-table-cells-large';
+      }
+      if (label) {
+        label.textContent = isIndex ? 'Back to stacked deck' : 'View all index';
+      }
+    }
+
+    // Update non-matching cards
+    projectCards.forEach(card => {
+      if (!matching.includes(card)) {
+        card.classList.add('hidden');
+        card.setAttribute('data-deck-pos', 'hidden');
+        card.classList.remove('is-peeling-left', 'is-peeling-right', 'is-dragging');
+        setCardInert(card, true);
+      } else {
+        card.classList.remove('hidden');
+      }
+    });
+
+    // Empty state handling
+    if (emptyStateEl) {
+      if (total === 0) {
+        emptyStateEl.classList.remove('hidden');
+        if (emptyMsgEl) {
+          const name = activeStackFilter ? activeStackFilter.label : 'this category';
+          emptyMsgEl.textContent = `No featured projects tagged with ${name} yet. Clear the filter to browse all ${projectCards.length} projects.`;
+        }
+      } else {
+        emptyStateEl.classList.add('hidden');
+      }
+    }
+
+    // Deck controls visibility
+    const showDeckControls = viewMode === 'deck' && total > 0;
+    if (deckControls) deckControls.classList.toggle('hidden', !showDeckControls);
+    if (deckHint) deckHint.classList.toggle('hidden', !showDeckControls || total <= 1);
+
+    if (viewMode === 'deck') {
+      matching.forEach((card, idx) => {
+        const offset = (idx - activeDeckIndex + total) % total;
+        let pos = 'hidden';
+        if (offset < Math.min(4, total)) {
+          pos = String(offset);
+        }
+        card.setAttribute('data-deck-pos', pos);
+        setCardInert(card, pos !== '0');
+        if (pos !== '0') {
+          card.style.removeProperty('--drag-x');
+          card.style.removeProperty('--drag-y');
+          card.style.removeProperty('--drag-rot');
+        }
+      });
+
+      if (deckCounter) {
+        deckCounter.textContent = total > 0 ? `${activeDeckIndex + 1} / ${total}` : '0 / 0';
+      }
+      if (deckPrevBtn) deckPrevBtn.disabled = total <= 1;
+      if (deckNextBtn) deckNextBtn.disabled = total <= 1;
+      renderDeckDots(total);
+      requestAnimationFrame(() => syncDeckHeight(matching));
+    } else {
+      // Index mode: all matching cards interactive
+      matching.forEach(card => {
+        card.removeAttribute('data-deck-pos');
+        card.classList.remove('is-peeling-left', 'is-peeling-right', 'is-dragging');
+        card.style.removeProperty('--drag-x');
+        card.style.removeProperty('--drag-y');
+        card.style.removeProperty('--drag-rot');
+        setCardInert(card, false);
+      });
+    }
+
+    updateStackFilterUI(total);
+  }
+
+  function jumpToDeckIndex(targetIndex, direction = 1) {
+    const matching = getMatchingCards();
+    const total = matching.length;
+    if (total <= 1 || isAnimatingPeel || viewMode !== 'deck') return;
+
+    const nextIdx = (targetIndex + total) % total;
+    if (nextIdx === activeDeckIndex) return;
+
+    if (prefersReducedMotion()) {
+      activeDeckIndex = nextIdx;
+      renderProjects();
+      return;
+    }
+
+    isAnimatingPeel = true;
+    const outgoingCard = matching[activeDeckIndex];
+    const peelClass = direction >= 0 ? 'is-peeling-left' : 'is-peeling-right';
+
+    outgoingCard.classList.remove('is-dragging');
+    outgoingCard.classList.add(peelClass);
+
+    activeDeckIndex = nextIdx;
+    // Promote underneath cards immediately while outgoing card peels away
+    matching.forEach((card, idx) => {
+      if (card === outgoingCard) return;
+      const offset = (idx - activeDeckIndex + total) % total;
+      const pos = offset < Math.min(4, total) ? String(offset) : 'hidden';
+      card.setAttribute('data-deck-pos', pos);
+      setCardInert(card, pos !== '0');
+    });
+
+    if (deckCounter) deckCounter.textContent = `${activeDeckIndex + 1} / ${total}`;
+    renderDeckDots(total);
+
+    window.setTimeout(() => {
+      outgoingCard.classList.remove(peelClass);
+      outgoingCard.style.removeProperty('--drag-x');
+      outgoingCard.style.removeProperty('--drag-y');
+      outgoingCard.style.removeProperty('--drag-rot');
+      const offset = (matching.indexOf(outgoingCard) - activeDeckIndex + total) % total;
+      const pos = offset < Math.min(4, total) ? String(offset) : 'hidden';
+      outgoingCard.setAttribute('data-deck-pos', pos);
+      setCardInert(outgoingCard, pos !== '0');
+      isAnimatingPeel = false;
+    }, 320);
+  }
+
+  function stepDeck(direction) {
+    jumpToDeckIndex(activeDeckIndex + direction, direction);
+  }
+
+  function filterProjects(filter) {
+    currentProjectFilter = filter;
+    activeStackFilter = null;
+    activeDeckIndex = 0;
+
+    projectTabBtns.forEach(b => {
+      const isMatch = b.getAttribute('data-filter') === filter;
+      b.classList.toggle('active', isMatch);
+      b.setAttribute('aria-selected', String(isMatch));
+    });
+
+    renderProjects();
+    updateSpotlightUI();
+  }
+
+  // Bind Project Category Filters
   projectTabBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       const filter = btn.getAttribute('data-filter');
-      filterProjects(filter);
+      if (filter) filterProjects(filter);
     });
   });
+
+  // Bind View Mode Toggle (Stacked Deck <-> All Index)
+  if (viewToggleBtn) {
+    viewToggleBtn.addEventListener('click', () => {
+      viewMode = viewMode === 'deck' ? 'index' : 'deck';
+      renderProjects();
+    });
+  }
+
+  // Bind Deck Prev / Next Buttons
+  if (deckPrevBtn) deckPrevBtn.addEventListener('click', () => stepDeck(-1));
+  if (deckNextBtn) deckNextBtn.addEventListener('click', () => stepDeck(1));
+
+  // Keyboard Navigation (ArrowLeft / ArrowRight when deck focused)
+  if (projectsGrid) {
+    projectsGrid.addEventListener('keydown', e => {
+      if (viewMode !== 'deck') return;
+      if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepDeck(1);
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepDeck(-1);
+      }
+    });
+
+    // Pointer Drag / Swipe Handling on Top Card
+    let pointerActive = false;
+    let pointerId = null;
+    let isHorizontalDrag = false;
+    let startX = 0;
+    let startY = 0;
+    let startTime = 0;
+    let currentDx = 0;
+    let draggedCard = null;
+
+    const resetDrag = () => {
+      if (draggedCard) {
+        draggedCard.classList.remove('is-dragging');
+        draggedCard.style.removeProperty('--drag-x');
+        draggedCard.style.removeProperty('--drag-y');
+        draggedCard.style.removeProperty('--drag-rot');
+      }
+      pointerActive = false;
+      pointerId = null;
+      isHorizontalDrag = false;
+      currentDx = 0;
+      draggedCard = null;
+    };
+
+    projectsGrid.addEventListener('pointerdown', e => {
+      if (viewMode !== 'deck' || isAnimatingPeel) return;
+      if (e.button !== 0 && e.pointerType === 'mouse') return;
+      if (e.target.closest('a, button')) return;
+
+      const matching = getMatchingCards();
+      if (matching.length <= 1) return;
+
+      const topCard = e.target.closest('.project-card[data-deck-pos="0"]');
+      if (!topCard) return;
+
+      pointerActive = true;
+      pointerId = e.pointerId;
+      isHorizontalDrag = false;
+      startX = e.clientX;
+      startY = e.clientY;
+      startTime = Date.now();
+      currentDx = 0;
+      draggedCard = topCard;
+    });
+
+    projectsGrid.addEventListener('pointermove', e => {
+      if (!pointerActive || e.pointerId !== pointerId || !draggedCard) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+
+      if (!isHorizontalDrag) {
+        if (Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) {
+          isHorizontalDrag = true;
+          draggedCard.classList.add('is-dragging');
+          if (draggedCard.setPointerCapture) {
+            try {
+              draggedCard.setPointerCapture(pointerId);
+            } catch (_) {
+              // Ignore synthetic pointer events
+            }
+          }
+        } else if (Math.abs(dy) > 14) {
+          resetDrag();
+          return;
+        }
+      }
+
+      if (isHorizontalDrag) {
+        currentDx = dx;
+        const clampedRot = Math.max(-12, Math.min(12, dx * 0.045));
+        draggedCard.style.setProperty('--drag-x', `${dx}px`);
+        draggedCard.style.setProperty('--drag-y', `${Math.abs(dx) * -0.04}px`);
+        draggedCard.style.setProperty('--drag-rot', `${clampedRot}deg`);
+      }
+    });
+
+    const handlePointerEnd = e => {
+      if (!pointerActive || e.pointerId !== pointerId) return;
+      if (!isHorizontalDrag || !draggedCard) {
+        resetDrag();
+        return;
+      }
+
+      const elapsed = Math.max(1, Date.now() - startTime);
+      const velocity = Math.abs(currentDx) / elapsed;
+      const shouldPeel = Math.abs(currentDx) > 85 || velocity > 0.5;
+      const direction = currentDx < 0 ? 1 : -1;
+
+      if (shouldPeel) {
+        draggedCard.classList.remove('is-dragging');
+        pointerActive = false;
+        pointerId = null;
+        isHorizontalDrag = false;
+        currentDx = 0;
+        draggedCard = null;
+        stepDeck(direction);
+      } else {
+        resetDrag();
+      }
+    };
+
+    projectsGrid.addEventListener('pointerup', handlePointerEnd);
+    projectsGrid.addEventListener('pointercancel', handlePointerEnd);
+  }
 
   // Pillar links in About section triggering project filter
   const pillarLinks = document.querySelectorAll('.pillar-link[data-filter]');
@@ -348,6 +1016,22 @@
       }
     });
   });
+
+  // Recalibrate deck height on resize (debounced)
+  let resizeTimer = null;
+  window.addEventListener('resize', () => {
+    if (resizeTimer) window.clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      if (viewMode === 'deck') {
+        syncDeckHeight(getMatchingCards());
+      }
+    }, 150);
+  });
+
+  // Initial hydration for Power Stack & Project Deck
+  hydrateTechMatchCounts();
+  updateSpotlightUI();
+  renderProjects();
 
   // ----------------------------------------------------------------------------
   // 6. Generic Modal Handler Utilities
