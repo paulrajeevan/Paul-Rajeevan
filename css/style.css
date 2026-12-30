@@ -66,9 +66,9 @@
   --shadow-glow: 0 0 40px rgba(0, 135, 108, 0.15);
 
   --nav-backdrop: rgba(255, 255, 255, 0.85);
-  --ambient-1: rgba(0, 77, 64, 0.06);
-  --ambient-2: rgba(255, 222, 89, 0.05);
-  --ambient-3: rgba(14, 165, 233, 0.04);
+  --ambient-1: rgba(0, 135, 108, 0.11);
+  --ambient-2: rgba(255, 222, 89, 0.09);
+  --ambient-3: rgba(14, 165, 233, 0.07);
 }
 
 /* Dark Theme Variables (Default) */
@@ -188,9 +188,15 @@ img {
   inset: 0;
   pointer-events: none;
   z-index: -1;
-  opacity: 0.035;
-  background-image: radial-gradient(var(--primary) 1px, transparent 1px);
-  background-size: 32px 32px;
+  opacity: 0.085;
+  background-image: radial-gradient(var(--primary) 1.15px, transparent 1.15px);
+  background-size: 30px 30px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 55%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 55%, transparent 100%);
+}
+
+[data-theme="dark"] .grid-overlay {
+  opacity: 0.07;
 }
 
 /* --------------------------------------------------------------------------
@@ -3984,17 +3990,17 @@ html.stage-mode #contact .site-footer-compact {
   }
 
   html.stage-mode #home .hero-title {
-    font-size: clamp(2.6rem, 5.8vh, 4.1rem);
+    font-size: clamp(3rem, 6.2vh, 4.75rem);
     margin-bottom: 0.4rem;
   }
 
   html.stage-mode #home .hero-subtitle {
-    font-size: clamp(1.08rem, 2.3vh, 1.5rem);
+    font-size: clamp(1.25rem, 2.5vh, 1.75rem);
     margin-bottom: 0.75rem;
   }
 
   html.stage-mode #home .hero-description {
-    font-size: 1.02rem;
+    font-size: 1.1rem;
     line-height: 1.58;
     margin-bottom: 1.25rem;
   }
@@ -4015,7 +4021,7 @@ html.stage-mode #contact .site-footer-compact {
   }
 
   html.stage-mode #home .avatar-card-wrapper {
-    width: clamp(280px, 48vh, 380px);
+    width: clamp(320px, 52vh, 440px);
   }
 
   html.stage-mode #home .stage-scroll-cue-wrap {
@@ -4161,7 +4167,7 @@ html.stage-mode #contact .site-footer-compact {
   }
 
   html.stage-mode #projects .projects-stage[data-view="deck"] .projects-grid {
-    max-width: 720px;
+    max-width: 820px;
     margin: 0.1rem auto 1.45rem;
   }
 
@@ -4479,6 +4485,261 @@ html.stage-mode .stage-rail {
   letter-spacing: 0.06em;
   color: var(--text-muted);
   white-space: nowrap;
+}
+
+/* --------------------------------------------------------------------------
+   18c. Wide-Desktop Framing & Proportional Scaling (>= 1280px / >= 1536px)
+   Leaves mobile & tablet (< 960px) completely untouched.
+   -------------------------------------------------------------------------- */
+@media (min-width: 1280px) {
+  .ambient-glow-1 {
+    width: 700px;
+    height: 700px;
+  }
+
+  .ambient-glow-2 {
+    width: 720px;
+    height: 720px;
+  }
+
+  .ambient-glow-3 {
+    width: 480px;
+    height: 480px;
+  }
+
+  .container,
+  .header-container {
+    width: min(92vw, 1540px);
+    max-width: 1540px;
+    padding-left: clamp(2rem, 3.5vw, 3.25rem);
+    padding-right: clamp(2rem, 3.5vw, 3.25rem);
+  }
+
+  html.stage-mode .block .container {
+    padding-right: clamp(5rem, 6vw, 6.25rem);
+  }
+
+  /* Header polish */
+  .brand-text {
+    font-size: 1.45rem;
+  }
+
+  .desktop-nav {
+    gap: 2.5rem;
+  }
+
+  .nav-link {
+    font-size: 0.9rem;
+  }
+
+  /* Shared section typography */
+  .section-title {
+    font-size: clamp(2.4rem, 3.4vw, 3.6rem);
+  }
+
+  .section-lead {
+    max-width: 820px;
+    font-size: 1.18rem;
+  }
+
+  /* Stage 0: #home */
+  html.stage-mode #home .hero-container {
+    gap: clamp(3rem, 5.5vw, 6rem);
+  }
+
+  html.stage-mode #home .hero-badge {
+    font-size: 0.84rem;
+    padding: 0.52rem 1.15rem;
+  }
+
+  html.stage-mode #home .hero-greeting {
+    font-size: clamp(1.5rem, 2vw, 2rem);
+  }
+
+  html.stage-mode .block[data-stage-index="0"] .hero-title {
+    font-size: clamp(3.5rem, 4.8vw, 5.25rem);
+  }
+
+  html.stage-mode .block[data-stage-index="0"] .hero-subtitle {
+    font-size: clamp(1.4rem, 1.9vw, 2rem);
+  }
+
+  html.stage-mode .block[data-stage-index="0"] .hero-description {
+    font-size: clamp(1.12rem, 1.25vw, 1.3rem);
+    max-width: 660px;
+  }
+
+  html.stage-mode #home .hero-cta-group .btn-lg {
+    padding: 1.05rem 2.25rem;
+    font-size: 1.08rem;
+  }
+
+  html.stage-mode #home .social-circle {
+    width: 48px;
+    height: 48px;
+    font-size: 1.18rem;
+  }
+
+  html.stage-mode .block[data-stage-index="0"] .avatar-card-wrapper {
+    width: clamp(350px, min(30vw, 52vh), 490px);
+  }
+
+  /* Stage 1: #about */
+  html.stage-mode #about .pillars-grid {
+    gap: 2rem;
+  }
+
+  html.stage-mode #about .pillar-card {
+    min-height: clamp(330px, 40vh, 410px);
+    padding: 2.5rem 2.25rem;
+  }
+
+  html.stage-mode #about .pillar-icon-wrap {
+    width: 68px;
+    height: 68px;
+    font-size: 1.85rem;
+  }
+
+  html.stage-mode #about .pillar-title {
+    font-size: clamp(1.8rem, 2vw, 2.25rem);
+  }
+
+  html.stage-mode #about .pillar-text {
+    font-size: 1.05rem;
+  }
+
+  /* Stage 2: #methodology */
+  html.stage-mode #methodology .methodology-card {
+    padding: 2.5rem 3.25rem;
+    margin-bottom: 1.6rem;
+    gap: 2.75rem;
+  }
+
+  html.stage-mode #methodology .methodology-title {
+    font-size: clamp(1.85rem, 2.3vw, 2.5rem);
+  }
+
+  html.stage-mode #methodology .methodology-text {
+    font-size: 1.08rem;
+  }
+
+  html.stage-mode #methodology .chip-frame {
+    width: 150px;
+    height: 150px;
+  }
+
+  html.stage-mode #methodology .dual-grid {
+    gap: 2rem;
+  }
+
+  html.stage-mode #methodology .glass-card {
+    padding: 2rem 2.25rem;
+  }
+
+  html.stage-mode #methodology .subcard-title {
+    font-size: 1.6rem;
+  }
+
+  html.stage-mode #methodology .check-list li,
+  html.stage-mode #methodology .arrow-list li {
+    font-size: 1.02rem;
+  }
+
+  /* Stage 3: #stack */
+  html.stage-mode #stack .stack-orbit-layout {
+    grid-template-columns: minmax(430px, 480px) 1fr;
+    gap: 2.75rem;
+  }
+
+  html.stage-mode #stack .stack-spotlight-panel {
+    padding: 2rem 2.25rem;
+    gap: 1.35rem;
+  }
+
+  html.stage-mode #stack .tech-pill {
+    padding: 0.95rem 1.15rem;
+  }
+
+  html.stage-mode #stack .tech-pill-name {
+    font-size: 0.98rem;
+  }
+
+  /* Stage 4: #projects */
+  html.stage-mode #projects .projects-stage[data-view="deck"] .projects-grid {
+    max-width: 840px;
+  }
+
+  html.stage-mode #projects .projects-stage[data-view="deck"] .project-card-banner {
+    height: 92px;
+  }
+
+  html.stage-mode #projects .projects-stage[data-view="deck"] .project-card-body {
+    padding: 1.25rem 1.75rem;
+  }
+
+  html.stage-mode #projects .projects-stage[data-view="deck"] .project-title {
+    font-size: 1.5rem;
+  }
+
+  html.stage-mode #projects .projects-stage[data-view="deck"] .project-description {
+    font-size: 0.98rem;
+    line-height: 1.55;
+  }
+
+  /* Stage 5: #contact */
+  .contact-grid {
+    max-width: none;
+    width: 100%;
+    gap: 2rem;
+  }
+
+  html.stage-mode #contact .contact-card {
+    padding: 2.35rem 2.2rem;
+  }
+
+  html.stage-mode #contact .card-heading {
+    font-size: 1.45rem;
+  }
+
+  html.stage-mode #contact .card-primary-link {
+    font-size: 1.18rem;
+  }
+
+  html.stage-mode #contact .card-subtext {
+    font-size: 0.96rem;
+  }
+}
+
+@media (min-width: 1536px) {
+  .container,
+  .header-container {
+    width: min(94vw, 1720px);
+    max-width: 1720px;
+  }
+
+  html.stage-mode .block[data-stage-index="0"] .hero-title {
+    font-size: clamp(4.2rem, 5vw, 5.75rem);
+  }
+
+  html.stage-mode .block[data-stage-index="0"] .avatar-card-wrapper {
+    width: clamp(400px, min(30vw, 54vh), 530px);
+  }
+
+  html.stage-mode #projects .projects-stage[data-view="deck"] .projects-grid {
+    max-width: 920px;
+  }
+
+  .projects-stage[data-view="index"] .projects-grid {
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.75rem;
+  }
+}
+
+@media (min-width: 1536px) and (min-height: 850px) {
+  html.stage-mode #stack .stack-orbit-stage {
+    transform: scale(1.1);
+    transform-origin: center center;
+  }
 }
 
 /* --------------------------------------------------------------------------
